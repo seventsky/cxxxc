@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosima Lynn Vaughn</title>
+<meta name="claude:search" content="Página de apresentação de personagem original de roleplay, filha de Poseidon e neta de Thanatos. A leitura é uma descida: a pessoa rola da praia até o fundo do mar e uma caverna, e a tela escurece a cada capítulo. Tem ficha da personagem, frases que sobem como bolhas, clarões de trovão e uma marca que queima.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#e4ece8;--dim:#93aaa4;--abyss:#04080a;--ember:#e2532f;--gold:#e3a83c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--abyss);color:var(--ink);font:300 17px/1.75 "Spectral",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 1.15em;text-wrap:pretty;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.bgs,.veil,.grain,.voices,.flash{position:fixed;inset:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bgs{z-index:-4}
+.bg{position:absolute;inset:-3%;background:center/cover no-repeat;opacity:0;transition:opacity 1.8s ease;filter:saturate(.7) blur(1.4px)}
+.bg.on{opacity:1}
+.veil{z-index:-3;background:var(--abyss);opacity:.5;transition:opacity .3s linear}
+.grain{z-index:-2;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.voices{z-index:1;overflow:hidden}
+.v{position:absolute;bottom:-2em;font:italic 300 clamp(15px,2.2vw,19px)/1.2 "Spectral",serif;color:var(--ink);white-space:nowrap;opacity:0;animation:rise var(--t,10s) linear forwards}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:var(--o,.5)}75%{opacity:calc(var(--o,.5) * .6)}100%{transform:translate(var(--x,0),-112vh);opacity:0}}
+.flash{z-index:5;background:#e8eeff;opacity:0}
+.flash.go{animation:bolt .9s ease-out}
+@keyframes bolt{0%{opacity:0}6%{opacity:.75}12%{opacity:.08}18%{opacity:.5}40%{opacity:0}100%{opacity:0}}
+.mark{position:fixed;left:12px;bottom:12px;width:50px;height:50px;padding:5px;border-radius:50%;background:radial-gradient(circle,rgba(4,8,10,.9) 58%,rgba(4,8,10,0) 71%);z-index:6;color:var(--dim);opacity:.65;transition:color 1s,opacity 1s,filter 1s}
+body.burn .mark{color:var(--ember);opacity:1;filter:drop-shadow(0 0 6px var(--ember)) drop-shadow(0 0 18px rgba(226,83,47,.55));animation:throb 2.6s ease-in-out infinite}
+@keyframes throb{50%{filter:drop-shadow(0 0 3px var(--ember)) drop-shadow(0 0 8px rgba(226,83,47,.3))}}
+</style>
+<div class="bgs" aria-hidden="true">
+  <div class="bg on" style="background-image:url(assets/fundo-1-praia.jpg)"></div>
+  <div class="bg" style="background-image:url(assets/fundo-2-ondas.jpg)"></div>
+  <div class="bg" style="background-image:url(assets/fundo-3-mata.jpg)"></div>
+  <div class="bg" style="background-image:url(assets/fundo-4-agua-luz.jpg)"></div>
+  <div class="bg" style="background-image:url(assets/fundo-5-mar-profundo.jpg)"></div>
+  <div class="bg" style="background-image:url(assets/fundo-6-caverna.jpg)"></div>
+  <div class="bg" style="background-image:url(assets/cena-sonho.jpg)"></div>
+</div>
+<div class="veil" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="voices" aria-hidden="true"></div>
+<div class="flash" aria-hidden="true"></div>
+<svg class="mark" viewBox="0 0 48 48" aria-label="Marca do óbolo" role="img">
+  <path d="M24 3.5c6.2.3 11.4 2.6 15 6.8 3.7 4.3 5.4 9 5.2 14.4-.2 5.6-2.4 10.3-6.4 14-4 3.6-8.7 5.6-14 5.8-5.5.1-10.3-1.8-14.2-5.6C5.7 35.2 3.6 30.4 3.6 24.6c0-5.7 2-10.6 6-14.6 3.9-4 8.7-6.3 14.4-6.5z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+  <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 2.5"/>
+  <ellipse cx="24" cy="24" rx="7" ry="9.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+  <path d="M17.5 24h13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
+
+<style>
+.hero{min-height:100svh;display:grid;align-content:end;padding:0 20px 14vh;max-width:1100px;margin:0 auto}
+.hero h1{font-size:clamp(52px,13vw,128px);letter-spacing:-.01em}
+.hero p{font:italic 300 clamp(18px,2.6vw,22px)/1.4 "Spectral",serif;color:var(--dim);margin:.6em 0 0}
+.down{margin-top:9vh;font:400 13px/1 "IBM Plex Mono",monospace;color:var(--dim);display:flex;align-items:center;gap:12px}
+.down i{display:block;width:1px;height:46px;background:linear-gradient(var(--dim),transparent);animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<header class="hero" data-bg="0">
+  <h1>Cosima Lynn Vaughn</h1>
+  <p>herdeira do mar e da morte</p>
+  <div class="down"><i></i>desça</div>
+</header>
+
+<style>
+.ficha{max-width:1000px;margin:0 auto;padding:16vh 20px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
+.ficha figure{margin:0;position:relative;aspect-ratio:2/3;overflow:hidden}
+.ficha figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(.55) brightness(.8) contrast(1.08)}
+.ficha figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,52,56,.35),rgba(4,8,10,.65));mix-blend-mode:multiply}
+.ficha h2{font-size:clamp(34px,5vw,48px);margin-bottom:.6em}
+.ficha dl{margin:0;font:400 13.5px/1.55 "IBM Plex Mono",monospace}
+.ficha dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid rgba(147,170,164,.22)}
+.ficha dt{color:var(--dim)}
+.ficha dd{margin:0}
+.ficha s{color:var(--dim);text-decoration-color:var(--ember);text-decoration-thickness:2px}
+.ficha .rv{color:var(--ember)}
+@media(max-width:700px){.ficha{grid-template-columns:1fr}.ficha figure{max-width:300px;width:100%}.ficha dl div{grid-template-columns:8em minmax(0,1fr)}}
+</style>
+<section class="ficha" data-bg="0">
+  <figure><img src="assets/retrato-cosima.jpg" alt="Retrato de Cosima, cabelo escuro e ondulado, jaqueta jeans"></figure>
+  <div>
+    <h2>Registro</h2>
+    <dl>
+      <div><dt>Nome</dt><dd>Cosima Lynn Vaughn</dd></div>
+      <div><dt>Pai</dt><dd>Poseidon</dd></div>
+      <div><dt>Mãe</dt><dd>Amélia Rosalyn Vaughn</dd></div>
+      <div><dt>Avô</dt><dd>Thanatos</dd></div>
+      <div><dt>Poderes</dt><dd><s>controle da água</s> <span class="rv">revogado</span>; o mar ainda responde no limite do corpo</dd></div>
+      <div><dt>Magia</dt><dd>deixada por Circe, posta de lado</dd></div>
+      <div><dt>Marcas</dt><dd>óbolo de Thanatos no antebraço; maldição de Perséfone</dd></div>
+      <div><dt>Olho esquerdo</dt><dd>perdido com Cronos; olho de tigre de Circe</dd></div>
+      <div><dt>Lutou</dt><dd>guerra contra Tifão; busca do Velocino de Ouro</dd></div>
+      <div><dt>Lados</dt><dd>Acampamento Meio-Sangue, Cronos, Cornucópia, nenhum</dd></div>
+      <div><dt>Hoje</dt><dd>sozinha, numa caverna perto do mar</dd></div>
+      <div><dt>Quer</dt><dd>derrubar o Olimpo</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.ch{min-height:100svh;max-width:660px;margin:0 auto;padding:22vh 20px;display:grid;align-content:center}
+.ch h2{font-size:clamp(38px,6vw,52px);margin-bottom:.75em}
+.js .ch p,.js .ch h2,.js .ch figure{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease}
+.js .ch .in{opacity:1!important;transform:none!important}
+.death{transition:color .4s,text-shadow .4s}
+.death.hit{color:#fff;text-shadow:0 0 14px #c9d6ff}
+</style>
+<main>
+<section class="ch" data-bg="0">
+  <h2>Antes dela</h2>
+  <p>Cosima Lynn Vaughn nunca teve uma vida comum, e talvez nunca tenha tido a chance. A história dela começa antes mesmo de ela nascer, com a mãe, Amélia Rosalyn Vaughn, uma ceifadora de Thanatos que via fantasmas desde muito jovem. Aos 18 anos, no meio de uma crise no Acampamento Meio-Sangue, Amélia conheceu Poseidon numa missão no Olimpo, e o que começou como um encontro virou um romance proibido. Naquela época, deuses não podiam ter filhos com mortais, muito menos os Três Grandes. Quando Thanatos descobriu que a filha estava grávida do deus do mar, a fúria dele foi silenciosa, mas terrível.</p>
+  <p>Amélia fugiu do acampamento e se escondeu num vilarejo perto de uma floresta costeira. Lá conheceu Fênix, um homem grosso e controlador, que mantinha ela quase em cativeiro. A presença dele afastava os monstros, e por isso ela aguentou. Mas as vozes dos mortos não paravam, e aos poucos Amélia foi perdendo a noção do que era real. Cosima nasceu ali, numa casa que já estava quebrada. Thanatos esteve no parto como uma presença nas sombras e deixou no antebraço da recém-nascida uma tatuagem escura em forma de óbolo. Era a maldição dele: toda vez que Cosima sentisse dor, medo ou fúria forte demais, a marca queimaria, e as mesmas vozes que enlouqueceram a mãe viriam atrás dela.</p>
+</section>
+
+<section class="ch" data-bg="1" data-burn data-voices="slow">
+  <h2>A praia</h2>
+  <p>A infância foi o que dava pra ser. Cosima só se sentia viva perto da água, nas praias, nas piscinas, como se o mar abraçasse o que ninguém em casa abraçava. Fênix odiava ela, excluía dos jantares, chamava de aberração, e a mãe, fraca demais, nunca defendeu. Quando o meio-irmão nasceu, ela virou um estorvo de vez e passou a ser ameaçada de expulsão todos os dias. Até que um dia ela foi embora.</p>
+  <p>Fugiu no meio da noite, sem destino, sem dinheiro e sem medo, e foi parar na praia. Quando tocou a água, o mar respondeu: as ondas subiram como muralhas, a marca no braço queimou e as vozes vieram. Foi a primeira vez que Cosima teve medo de si mesma.</p>
+</section>
+
+<section class="ch" data-bg="2">
+  <h2>Uma deles</h2>
+  <p>Depois de dias vagando pela Califórnia, suja e com fome, ela viu um grupo de adolescentes sair da mata carregando espadas. Um garoto de olhos dourados encarou ela e disse que ela era uma deles. Assim Cosima chegou ao Acampamento Meio-Sangue e descobriu o que era: filha de Poseidon, neta de Thanatos, herdeira do mar e da morte ao mesmo tempo.</p>
+</section>
+
+<section class="ch" data-bg="3">
+  <h2>Gente</h2>
+  <p>O acampamento deu a ela o que ela nunca tinha tido: gente. Ela lutou na guerra contra Tifão, viu Dimitri Sherwood se sacrificar e virar uma árvore que passou a proteger o acampamento inteiro e, anos depois, esteve entre os que desobedeceram às ordens pra buscar o Velocino de Ouro e trazer ele de volta. Conseguiram, mas Quíron morreu.</p>
+</section>
+
+<section class="ch" data-bg="4" data-burn>
+  <h2>Do outro lado</h2>
+  <p>Cosima, que nunca foi de aceitar as coisas como estavam, foi buscar do outro lado o que os deuses nunca deram a ela, e por isso se juntou a Cronos. O titã prometeu um jeito de cobrar o Olimpo por tudo o que tinham feito com a família dela, e ela acreditou. Pagou com o olho esquerdo. Foi ao lado de Cronos que entendeu que trocar um tirano por outro não era vingança nenhuma.</p>
+  <p>Quando as coisas com Cronos não deram certo, ela não voltou atrás. Foi Cosima quem começou a revolução. Depois da Ilha de Polifemo, o grupo se dividiu de vez: os pacifistas ficaram no acampamento, e os revolucionários foram pra Cornucópia, convencidos de que conviver com os deuses era aceitar a morte da própria espécie. Por um tempo, a Cornucópia foi a casa dela. Mas nem a revolução coube em Cosima, e um dia ela saiu dali também.</p>
+</section>
+
+<style>
+.eva{margin:1.2em auto 2.4em;width:min(250px,68%);position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.eva img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transform:scaleX(-1);opacity:.26;filter:grayscale(.7) blur(.7px);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 68%,transparent);transition:opacity 1.4s ease;animation:ripple 7s ease-in-out infinite}
+.eva:hover img,.eva.gone img{opacity:0;transition-duration:.5s}
+.eva figcaption{transform:scaleX(-1);text-align:center;font:italic 300 15px/1.4 "Spectral",serif;color:var(--dim);opacity:.55;transition:opacity 1.4s}
+.eva:hover figcaption,.eva.gone figcaption{opacity:0;transition-duration:.5s}
+@keyframes ripple{50%{transform:scaleX(-1) translateX(3px) skewX(.6deg)}}
+</style>
+<section class="ch" data-bg="4" data-burn data-voices="fast" data-dark>
+  <h2>As perdas</h2>
+  <p>Mas o que mais marcou a vida dela foram as perdas. Evangeline foi a primeira namorada, a primeira pessoa que olhou pra marca no braço dela sem medo. Quando Evangeline morreu, Cosima não aceitou. Se trancou e mergulhou numa feitiçaria que nenhum semideus deveria tocar, ignorou todos os avisos e conseguiu trazer ela de volta.</p>
+  <figure class="eva" title="Evangeline">
+    <img src="assets/retrato-evangeline.jpg" alt="Reflexo de Evangeline, loira, quase apagado">
+    <figcaption>você não me deixou descansar</figcaption>
+  </figure>
+  <p>Só que Evangeline não voltou inteira. Voltou como espírito, preso entre os vivos e o submundo, e passou meses atormentando Cosima: sussurrava, aparecia nos reflexos, cobrava o descanso que Cosima tinha tirado dela. Até que um dia voltou pro submundo sozinha.</p>
+  <p class="deaths">Depois dela, morreram <span class="death">o sátiro que cuidava de Cosima</span>, <span class="death">a segunda garota que ela amou</span> e <span class="death">o melhor amigo</span>. Zeus fazia questão de marcar presença em cada enterro com um trovão no céu limpo, e Thanatos seguia cobrando a dívida da família em silêncio. Além da marca dele, Cosima carregava a maldição de Perséfone, e as duas queimavam juntas sempre que o mundo apertava.</p>
+</section>
+
+<style>
+.eye{display:block;width:118px;margin:.4em auto 2em;opacity:.07;transition:opacity 1.6s ease,filter 1.6s ease}
+.eye.lit{opacity:1;filter:drop-shadow(0 0 10px var(--gold)) drop-shadow(0 0 26px rgba(227,168,60,.45))}
+.tig{transition:color 1.6s,text-shadow 1.6s}
+.lit-t .tig{color:var(--gold);text-shadow:0 0 12px rgba(227,168,60,.6)}
+</style>
+<section class="ch" data-bg="6">
+  <h2>O sonho</h2>
+  <p>O olho que ficou com Cronos nunca voltou. Numa viagem pelo mar, ela sonhou com Poseidon sentado numa poltrona no meio da água, velho e indiferente, e despejou nele tudo o que guardava: a mãe enlouquecendo, a maldição, Thanatos, as mortes. Ele falou com ela usando o rosto de Oscar. Falou em causa e efeito, em crianças quebradas pelo Olimpo e numa criança que nunca conheceu o medo.</p>
+  <svg class="eye" viewBox="0 0 120 60" aria-hidden="true">
+    <defs><radialGradient id="ir" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#e3a83c"/><stop offset="1" stop-color="#7a4a12"/></radialGradient></defs>
+    <path d="M4 30C22 8 42 4 60 4s38 4 56 26C98 52 78 56 60 56S22 52 4 30z" fill="none" stroke="#e3a83c" stroke-width="2"/>
+    <circle cx="60" cy="30" r="20" fill="url(#ir)"/>
+    <ellipse cx="60" cy="30" rx="3.4" ry="15" fill="#120a04"/>
+  </svg>
+  <p class="circe">Ela acordou encharcada, com a nuca queimando, e o barco tinha chegado sozinho aonde ela queria. Lá, Circe deu a ela um <span class="tig">olho de tigre, dourado</span>, que só aparece quando Cosima usa os poderes que a feiticeira deixou nela. Quando a magia apaga, o lugar volta a ficar vazio.</p>
+</section>
+
+<section class="ch" data-bg="4" data-dark>
+  <h2>O que sobrou</h2>
+  <p>Com o tempo, ela perdeu até o que era dela. Os poderes de Poseidon foram revogados, e a filha do mar deixou de controlar a água. Só quando força muito, até o limite do corpo, alguma coisa ainda responde, porque o mar continua respeitando ela, mesmo que o pai não respeite.</p>
+  <p>A magia de Circe ela também deixou de lado, e por isso o olho de tigre quase nunca aparece. Sem a ajuda de nenhum dos lados, Cosima teve que aprender algo de que nunca tinha precisado de verdade: lutar com espada, com os punhos, com o próprio corpo. Tudo o que conquista agora, conquista sozinha.</p>
+</section>
+
+<section class="ch" data-bg="5">
+  <h2>Hoje</h2>
+  <p>Hoje Cosima vive sozinha numa caverna perto do mar, amaldiçoada pelos deuses, longe do acampamento e da revolução que ela mesma começou. A ambição é a mesma de sempre: derrubar o Olimpo, agora do jeito dela e sem ninguém do lado.</p>
+</section>
+</main>
+
+<style>
+.end{min-height:100svh;display:grid;place-items:center;padding:20px;text-align:center}
+.end p{font:italic 500 clamp(30px,6vw,52px)/1.15 "Cormorant Garamond",serif;margin:0;opacity:0;transition:opacity 3s ease}
+.end p.in{opacity:1}
+footer{padding:40px 20px 90px;max-width:660px;margin:0 auto;font:400 12.5px/1.6 "IBM Plex Mono",monospace;color:var(--dim);text-align:center}
+</style>
+<section class="end" data-bg="5" data-dark>
+  <p>E ela quer isso, cansada.</p>
+</section>
+<footer>
+  Personagem original no universo de Percy Jackson, de Rick Riordan.<br>
+  Face claims e imagens de referência usadas sem fins comerciais.
+</footer>
+
+<script>
+{
+  document.documentElement.classList.add('js');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bgs = [...document.querySelectorAll('.bg')];
+  const veil = document.querySelector('.veil');
+  const box = document.querySelector('.voices');
+  const flash = document.querySelector('.flash');
+  const parts = [...document.querySelectorAll('[data-bg]')];
+
+  // sem linha terminando em palavra curta
+  const short = /(^|\s)(a|as|o|os|e|é|à|ao|de|da|do|das|dos|em|no|na|um|uma|pra|que|se|com|por|sem|nem|mas)\s+(?=\S)/gi;
+  for (const el of document.querySelectorAll('.ch p, .ficha dd')) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n; while (n = w.nextNode()) n.nodeValue = n.nodeValue.replace(short, (m, s, word) => s + word + ' ');
+  }
+
+  // escurece conforme desce
+  const depth = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const k = max > 0 ? scrollY / max : 0;
+    veil.style.opacity = (0.42 + k * 0.46).toFixed(3);
+  };
+  addEventListener('scroll', depth, { passive: true });
+  depth();
+
+  // frases que sobem
+  const lines = ['deixa eu descansar', 'você é igual à sua mãe', 'aberração', 'a dívida é da família',
+    'filha do mar, neta da morte', 'você trouxe ela de volta', 'ninguém fica', 'a gente te vê',
+    'o trovão é pra você', 'quem vai ser o próximo?', 'você devia ter deixado ela ir', 'o mar não te salva'];
+  let mode = null, timer = null;
+  const spawn = () => {
+    const s = document.createElement('span');
+    s.className = 'v';
+    s.textContent = lines[Math.floor(Math.random() * lines.length)];
+    s.style.left = (4 + Math.random() * 70) + '%';
+    s.style.setProperty('--t', (8 + Math.random() * 6) + 's');
+    s.style.setProperty('--x', (Math.random() * 60 - 30) + 'px');
+    s.style.setProperty('--o', (0.25 + Math.random() * 0.4).toFixed(2));
+    box.appendChild(s);
+    s.addEventListener('animationend', () => s.remove());
+  };
+  const setVoices = m => {
+    if (m === mode) return;
+    mode = m; clearInterval(timer);
+    if (!m || calm) return;
+    spawn();
+    timer = setInterval(spawn, m === 'fast' ? 1100 : 2600);
+  };
+
+  // seção atual: fundo, marca e vozes
+  const now = new IntersectionObserver(es => {
+    for (const e of es) {
+      if (!e.isIntersecting) continue;
+      const d = e.target.dataset;
+      bgs.forEach((b, i) => b.classList.toggle('on', i === +d.bg));
+      document.body.classList.toggle('burn', 'burn' in d);
+      setVoices(d.voices || null);
+    }
+  }, { rootMargin: '-48% 0px -48% 0px' });
+  parts.forEach(p => now.observe(p));
+
+  // textos aparecem
+  const show = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); show.unobserve(e.target); }
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.ch h2, .ch p, .ch figure, .end p').forEach(el => show.observe(el));
+
+  // trovão a cada morte
+  const deaths = [...document.querySelectorAll('.death')];
+  const thunder = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    thunder.disconnect();
+    deaths.forEach((d, i) => setTimeout(() => {
+      d.classList.add('hit');
+      if (!calm) { flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); }
+      setTimeout(() => d.classList.remove('hit'), 900);
+    }, 700 + i * 1300));
+  }, { threshold: 0.7 });
+  thunder.observe(document.querySelector('.deaths'));
+
+  // evangeline some quando você tenta olhar
+  const eva = document.querySelector('.eva');
+  eva.addEventListener('click', () => {
+    eva.classList.add('gone');
+    setTimeout(() => eva.classList.remove('gone'), 4000);
+  });
+
+  // olho de tigre acende e apaga
+  const eye = document.querySelector('.eye');
+  const circe = document.querySelector('.circe');
+  let lit = false;
+  const glow = new IntersectionObserver(es => {
+    for (const e of es) {
+      if (e.isIntersecting && !lit) {
+        lit = true;
+        eye.classList.add('lit'); circe.classList.add('lit-t');
+        setTimeout(() => { eye.classList.remove('lit'); circe.classList.remove('lit-t'); }, 2800);
+      } else if (!e.isIntersecting) lit = false;
+    }
+  }, { threshold: 0.6 });
+  glow.observe(circe);
+}
+</script>
+</body>
+</html>

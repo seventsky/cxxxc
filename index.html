@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosima Lynn Vaughn</title>
+<meta name="claude:search" content="Página de personagem original de roleplay montada como página de série de streaming: um card escuro com a figura da personagem saindo pela borda, título grande e nove episódios com miniaturas. Cada episódio abre num leitor escuro com o capítulo inteiro, frases que sobem como bolhas, clarões de trovão e uma marca que queima. Tem também a ficha da personagem.">
+<meta name="description" content="Cosima Lynn Vaughn, personagem original de roleplay no universo de Percy Jackson. Filha de Poseidon, neta de Thanatos. Nove episódios.">
+<meta name="theme-color" content="#7f8e87">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/cosima-recorte.png">
+<style>
+/* ---------- base ---------- */
+:root{
+  color-scheme:dark;
+  --page-hi:#9eaca5; --page:#84938c; --page-lo:#6a7973; --page-ink:#141b18;
+  --panel:#242a27; --panel-hi:#323a36;
+  --ink:#eef2ef; --dim:#a9b7b0; --line:rgba(238,242,239,.18);
+  --abyss:#040708; --ember:#e2532f; --gold:#e3a83c;
+  --r:18px;
+  --display:"Oswald","Arial Narrow",sans-serif;
+  --text:"Spectral",Georgia,serif;
+  --out:cubic-bezier(.2,.7,.2,1);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;min-height:100svh;color:var(--ink);font:400 16px/1.6 var(--text);overflow-x:clip;
+  background:radial-gradient(130% 90% at 50% 28%,var(--page-hi),var(--page) 55%,var(--page-lo))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:var(--grain);opacity:.22;mix-blend-mode:overlay}
+p{margin:0 0 1.15em;text-wrap:pretty}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:.95}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+abbr{text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grain{position:absolute;inset:0;pointer-events:none;background-image:var(--grain);opacity:.2;mix-blend-mode:overlay}
+
+/* ---------- palco e card (celular primeiro) ---------- */
+.stage{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:76px 20px 28px}
+.card{position:relative;background:var(--panel);border-radius:var(--r);
+  box-shadow:0 60px 90px -50px rgba(10,18,14,.75),0 18px 40px -24px rgba(10,18,14,.5)}
+
+.hero{position:relative;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 22px}
+.hero__bg{position:absolute;inset:0;border-radius:var(--r) var(--r) 0 0;overflow:hidden;background:#56635d}
+.media{position:absolute;inset:0;background:#62716a}
+.media img{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;opacity:0;
+  filter:grayscale(.8) contrast(1.08) brightness(.86) blur(1px);transition:opacity .9s var(--out)}
+.media img.on{opacity:1}
+.media::before{content:"";position:absolute;inset:0;z-index:1;background:#5d7a6e;mix-blend-mode:color;opacity:.5}
+.media::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(24,30,27,.5) 0,rgba(24,30,27,0) 22%,rgba(24,30,27,0) 42%,rgba(28,34,31,.78) 66%,var(--panel) 100%)}
+.rings{position:absolute;left:44%;top:30%;width:1000px;height:1000px;transform:translate(-50%,-50%);z-index:2;color:rgba(236,242,238,.3)}
+.rings circle{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
+.rings .dot{stroke-dasharray:1.5 6;stroke-width:1.6;color:rgba(236,242,238,.42)}
+.hero__bg .grain{z-index:3;opacity:.26}
+
+/* figura: estoura a borda de cima, presa nas laterais */
+.fig{position:absolute;inset:0;pointer-events:none;z-index:2;clip-path:inset(-240px 0 0 0)}
+.fig img{position:absolute;bottom:0;left:44%;height:calc(100% + 58px);width:auto;max-width:none;transform:translateX(-61%);
+/* o recorte é meio transparente embaixo: uma cópia escura atrás fecha os buracos */
+.fig .fig__shade{filter:brightness(.14) blur(1px)}
+  filter:saturate(.42) contrast(1.06) brightness(.93);-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+
+/* barra de cima */
+.bar{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:14px 14px 0 16px}
+.mark{width:44px;height:44px;color:var(--ink);transition:color 1s,filter 1s}
+[data-burn] .mark{color:var(--ember);filter:drop-shadow(0 0 5px var(--ember)) drop-shadow(0 0 16px rgba(226,83,47,.55));animation:throb 2.6s ease-in-out infinite}
+@keyframes throb{50%{filter:drop-shadow(0 0 2px var(--ember)) drop-shadow(0 0 7px rgba(226,83,47,.3))}}
+.tags{display:flex;gap:8px;align-items:center}
+.tag{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(238,242,239,.55);border-radius:4px;
+  font:500 14px/1 var(--display);letter-spacing:.04em;background:rgba(24,30,27,.45)}
+.menu{display:grid;place-items:center;width:44px;height:44px;border-radius:4px;background:rgba(238,242,239,.16)}
+.menu:hover{background:rgba(238,242,239,.26)}
+.menu svg{width:20px;height:20px}
+
+/* texto do card */
+.info{position:relative;z-index:3;text-shadow:0 1px 14px rgba(0,0,0,.65)}
+.info h1{font-size:clamp(76px,24vw,104px);letter-spacing:.005em;margin-bottom:.12em}
+.syn{font-size:16px;line-height:1.5;margin:0 0 18px;max-width:34ch;min-height:3em;transition:opacity .25s}
+.syn.out{opacity:0}
+.now{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:14px}
+.now__n{font:700 54px/.9 var(--display);letter-spacing:-.01em}
+.now__t{flex:1;font:500 15px/1.2 var(--display);text-transform:uppercase;letter-spacing:.06em}
+.next{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none}
+.next:hover{background:rgba(238,242,239,.12)}
+.next svg{width:18px;height:18px}
+
+/* play */
+.play{position:relative;z-index:4;align-self:flex-start;margin:0 0 16px -34px;width:68px;height:68px;border-radius:50%;
+  background:#0b0e0d;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);transition:transform .2s var(--out)}
+.play svg{width:22px;height:22px;margin-left:4px}
+.play:hover{transform:scale(1.06)}
+.play:focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 7px #0b0e0d}
+
+/* lista de episódios */
+.eps{position:relative;z-index:3;padding:6px 0 22px 20px}
+.eps h2{font:500 14px/1 var(--display);letter-spacing:.12em;color:var(--dim);padding:8px 0 10px}
+.eps ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ep{width:100%;min-height:72px;display:grid;grid-template-columns:1fr 112px;align-items:center;gap:10px;text-align:left;border-radius:8px 0 0 8px;padding:4px 0 4px 4px}
+.ep__x{display:grid;grid-template-columns:40px 1fr;grid-template-areas:"n t" "n m";align-items:center;column-gap:10px}
+.ep__n{grid-area:n;font:600 18px/1 var(--display);color:var(--dim)}
+.ep__t{grid-area:t;display:block;font:400 16px/1.25 var(--text);color:var(--dim)}
+.ep__m{grid-area:m;display:block;font:400 12.5px/1.4 var(--display);letter-spacing:.06em;color:var(--dim);margin-top:2px}
+.ep img{position:relative;left:12px;width:112px;height:68px;object-fit:cover;border-radius:6px;filter:grayscale(1) brightness(.62);
+  box-shadow:0 10px 22px -12px rgba(0,0,0,.8);transition:filter .3s,transform .3s var(--out)}
+.ep img.top{object-position:50% 20%}
+.ep[aria-current] .ep__n,.ep[aria-current] .ep__t{color:var(--ink)}
+.ep[aria-current] img{filter:grayscale(.25) brightness(1)}
+@media (hover:hover){
+  .ep:hover .ep__t,.ep:hover .ep__n{color:var(--ink)}
+  .ep:hover img{filter:grayscale(.5) brightness(.9);transform:translateX(-4px)}
+}
+
+.credit{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:28px 20px 40px;text-align:center;
+  font:400 13px/1.6 var(--text);color:var(--page-ink);text-wrap:balance}
+.credit p{margin:0}
+
+/* ---------- desktop ---------- */
+@media (min-width:900px){
+  .stage{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:150px 64px 8px}
+  .card{height:clamp(590px,calc(100svh - 230px),680px)}
+  .hero{position:absolute;inset:0;min-height:0;padding:0;display:block}
+  .hero__bg{border-radius:var(--r);background:none}
+  .media{right:42%}
+  .fig img{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .media::after{background:
+    linear-gradient(90deg,rgba(20,26,23,.82) 0,rgba(20,26,23,.4) 38%,rgba(20,26,23,0) 64%),
+    linear-gradient(0deg,rgba(20,26,23,.75) 0,rgba(20,26,23,0) 38%)}
+  .rings{left:50%;top:44%;width:1600px;height:1600px}
+  .fig img{left:50%;height:117%}
+  .fig{clip-path:inset(-300px 0 0 0 round 0 0 var(--r) var(--r))}
+  .bar{padding:26px 26px 0 30px}
+  .info{position:absolute;left:84px;bottom:34px;width:min(400px,34%)}
+  .info h1{font-size:clamp(88px,9.4vw,132px)}
+  .syn{font-size:15.5px}
+  .now__n{font-size:62px}
+  .play{position:absolute;margin:0;left:-40px;top:calc(48% - 40px);width:80px;height:80px}
+  .play svg{width:26px;height:26px}
+  .eps{position:absolute;top:96px;bottom:22px;right:-28px;width:min(330px,31%);padding:0}
+  .eps ol{height:100%;grid-template-rows:repeat(9,minmax(0,1fr));gap:8px}
+  .eps h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0}
+  .ep{height:100%;min-height:44px;grid-template-columns:1fr auto;gap:14px;text-align:right;padding:0;border-radius:6px}
+  .ep__x{display:block}
+  .ep__n{display:inline;font-size:16px;color:var(--ink)}
+  .ep__m{display:inline;margin:0 0 0 .6em;font-size:12px}
+  .ep__t{font-size:14px;line-height:1.2;margin-top:2px}
+  .ep img{left:0;height:100%;max-height:60px;width:auto;aspect-ratio:16/10;border-radius:5px}
+  @media (hover:hover){.ep:hover img{transform:translateX(-6px)}}
+}
+@media (min-width:900px) and (max-height:760px){
+  .info h1{font-size:96px}
+}
+
+/* ---------- leitor ---------- */
+dialog{color:var(--ink)}
+dialog::backdrop{background:rgba(4,7,8,.72)}
+.reader{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;
+  background:var(--abyss);overflow-y:auto;overscroll-behavior:contain}
+.reader[open]{animation:fadein .45s var(--out)}
+@keyframes fadein{from{opacity:0}}
+.r-bg,.r-veil,.r-grain,.voices,.flash{position:fixed;inset:0;pointer-events:none}
+.r-bg img{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;filter:saturate(.6) brightness(.8) blur(2px)}
+.r-veil{background:var(--abyss);opacity:.55}
+.r-grain{background-image:var(--grain);opacity:.18;mix-blend-mode:overlay}
+.voices{overflow:hidden}
+.v{position:absolute;bottom:-2em;font:italic 300 clamp(15px,2.2vw,19px)/1.2 var(--text);color:var(--ink);white-space:nowrap;opacity:0;animation:rise var(--t,10s) linear forwards}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:var(--o,.5)}75%{opacity:calc(var(--o,.5) * .6)}100%{transform:translate(var(--x,0),-112vh);opacity:0}}
+.flash{z-index:20;background:#e8eeff;opacity:0}
+.flash.go{animation:bolt .9s ease-out}
+@keyframes bolt{0%{opacity:0}6%{opacity:.75}12%{opacity:.08}18%{opacity:.5}40%{opacity:0}100%{opacity:0}}
+
+.r-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 16px;
+  background:linear-gradient(180deg,rgba(4,7,8,.92),rgba(4,7,8,0))}
+.r-bar .mark{flex:none}
+.r-lab{flex:1;font:500 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(4,7,8,.5)}
+.close:hover{background:rgba(238,242,239,.12)}
+.close svg{width:18px;height:18px}
+
+.r-body{position:relative;z-index:2;max-width:660px;margin:0 auto;padding:12vh 22px 10vh;font:300 18px/1.75 var(--text)}
+.r-body p{text-shadow:0 1px 14px rgba(0,0,0,.75)}
+.r-head{margin-bottom:2.2em}
+.r-num{font:700 clamp(72px,16vw,120px)/.85 var(--display);color:transparent;-webkit-text-stroke:1px rgba(238,242,239,.55);margin:0 0 .12em}
+.r-head h2{font-size:clamp(44px,9vw,76px);font-weight:600;letter-spacing:.005em}
+.reveal .r-body > :not(.r-head){opacity:0;transform:translateY(16px);transition:opacity 1.1s ease,transform 1.1s var(--out)}
+.reveal .r-body > .in{opacity:1;transform:none}
+
+.death{transition:color .4s,text-shadow .4s}
+.death.hit{color:#fff;text-shadow:0 0 14px #c9d6ff}
+.eva{margin:1.2em auto 2.4em;width:min(250px,68%);position:relative;-webkit-tap-highlight-color:transparent}
+.eva img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transform:scaleX(-1);opacity:.26;filter:grayscale(.7) blur(.7px);
+  -webkit-mask-image:linear-gradient(transparent,#000 22%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 68%,transparent);
+  transition:opacity 1.4s ease;animation:ripple 7s ease-in-out infinite}
+.eva figcaption{transform:scaleX(-1);text-align:center;font:italic 300 15px/1.4 var(--text);color:var(--dim);opacity:.55;transition:opacity 1.4s}
+.eva.gone img,.eva.gone figcaption{opacity:0;transition-duration:.5s}
+@keyframes ripple{50%{transform:scaleX(-1) translateX(3px) skewX(.6deg)}}
+.eye{display:block;width:118px;margin:.4em auto 2em;opacity:.07;transition:opacity 1.6s ease,filter 1.6s ease}
+.eye.lit{opacity:1;filter:drop-shadow(0 0 10px var(--gold)) drop-shadow(0 0 26px rgba(227,168,60,.45))}
+.tig{transition:color 1.6s,text-shadow 1.6s}
+.lit-t .tig{color:var(--gold);text-shadow:0 0 12px rgba(227,168,60,.6)}
+
+.r-foot{position:relative;z-index:2;max-width:660px;margin:0 auto;padding:0 22px 14vh}
+.r-next{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;text-align:left;
+  padding:16px 16px 16px 20px;border:1px solid var(--line);border-radius:12px;background:rgba(30,36,33,.94);transition:background .2s}
+.r-next:hover{background:rgba(44,52,48,.96)}
+.r-next small{display:block;font:500 12.5px/1.3 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.r-next strong{display:block;font:600 clamp(24px,5vw,32px)/1.1 var(--display);text-transform:uppercase;margin-top:6px}
+.r-next img{width:120px;height:80px;object-fit:cover;border-radius:6px;filter:grayscale(.4)}
+
+.end{position:relative;z-index:3;min-height:100svh;display:grid;place-items:center;padding:20px;text-align:center;background:var(--abyss)}
+.end p{font:italic 300 clamp(28px,6vw,48px)/1.2 var(--text);margin:0;opacity:0;transition:opacity 3s ease}
+.end p.in{opacity:1}
+.r-out{position:relative;z-index:3;background:var(--abyss);padding:0 22px 14vh;display:grid;place-items:center}
+.r-back{min-height:48px;padding:0 22px;border:1px solid var(--line);border-radius:6px;font:500 14px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.r-back:hover{color:var(--ink)}
+
+/* ---------- ficha ---------- */
+.ficha{width:min(940px,calc(100% - 24px));max-height:calc(100svh - 24px);padding:0;border:0;border-radius:var(--r);background:var(--panel);overflow:auto;overscroll-behavior:contain}
+.ficha[open]{animation:fadein .3s var(--out)}
+.f-in{display:grid;gap:24px;padding:22px 20px 28px}
+.f-top{display:flex;justify-content:space-between;align-items:center}
+.f-top h2{font-size:clamp(36px,7vw,56px);font-weight:600}
+.ficha figure{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:10px}
+.ficha figure img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(.55) brightness(.82) contrast(1.08)}
+.ficha figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,70,60,.3),rgba(4,8,10,.55));mix-blend-mode:multiply}
+.ficha dl{margin:0;font:400 15.5px/1.5 var(--text)}
+.ficha dl div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ficha dt{font:500 13px/1.6 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.ficha dd{margin:0;text-wrap:pretty}
+.ficha s{color:var(--dim);text-decoration-color:var(--ember);text-decoration-thickness:2px}
+.ficha .rv{color:var(--ember)}
+@media (min-width:760px){
+  .f-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:40px;padding:30px 32px 36px}
+  .f-top{grid-column:1/-1}
+  .ficha figure{max-height:none;aspect-ratio:2/3;align-self:start}
+}
+
+/* ---------- sem movimento ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal .r-body > :not(.r-head),.end p{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="obolo" viewBox="0 0 48 48">
+    <path d="M24 3.5c6.2.3 11.4 2.6 15 6.8 3.7 4.3 5.4 9 5.2 14.4-.2 5.6-2.4 10.3-6.4 14-4 3.6-8.7 5.6-14 5.8-5.5.1-10.3-1.8-14.2-5.6C5.7 35.2 3.6 30.4 3.6 24.6c0-5.7 2-10.6 6-14.6 3.9-4 8.7-6.3 14.4-6.5z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 2.5"/>
+    <ellipse cx="24" cy="24" rx="7" ry="9.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <path d="M17.5 24h13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="seta" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<main class="stage">
+  <article class="card" id="card" aria-labelledby="titulo">
+    <div class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="media">
+          <img class="on" src="assets/fundo-1-praia.jpg" alt="">
+          <img src="assets/fundo-1-praia.jpg" alt="">
+        </div>
+        <svg class="rings" viewBox="-500 -500 1000 1000">
+          <circle r="118"/><circle class="dot" r="168"/><circle r="232"/><circle r="318"/><circle r="430"/>
+        </svg>
+        <div class="grain"></div>
+      </div>
+
+      <div class="fig" aria-hidden="true">
+        <img class="fig__shade" src="assets/cosima-recorte.png" alt="" width="516" height="718">
+        <img src="assets/cosima-recorte.png" alt="" width="516" height="718">
+      </div>
+
+      <div class="bar">
+        <svg class="mark" role="img" aria-label="Marca do óbolo"><use href="#obolo"/></svg>
+        <div class="tags">
+          <abbr class="tag" title="personagem original">OC</abbr>
+          <abbr class="tag" title="roleplay">RP</abbr>
+          <button class="menu" type="button" aria-haspopup="dialog" aria-controls="ficha" aria-label="Abrir ficha da personagem">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="play" type="button" aria-label="Ler episódio 01: Antes dela">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4L20 12z" fill="#eef2ef"/></svg>
+      </button>
+
+      <div class="info">
+        <h1 id="titulo">Cosima<span class="sr"> Lynn Vaughn</span></h1>
+        <p class="syn" id="syn">Filha de Poseidon, neta de Thanatos. Herdeira do mar e da morte.</p>
+        <div class="now">
+          <span class="now__n" aria-hidden="true">01</span>
+          <span class="now__t">Antes dela</span>
+          <button class="next" type="button" aria-label="Próximo episódio: A praia"><svg aria-hidden="true"><use href="#seta"/></svg></button>
+        </div>
+      </div>
+      <p class="sr" aria-live="polite" id="status"></p>
+    </div>
+
+    <nav class="eps" aria-labelledby="eps-h">
+      <h2 id="eps-h">Episódios</h2>
+      <ol>
+        <li><button class="ep" type="button" data-n="01" data-t="Antes dela" data-bg="assets/fundo-1-praia.jpg" data-syn="A filha de Thanatos, um deus do mar e uma marca deixada no parto."><span class="ep__x"><span class="ep__n">01</span><span class="ep__m">2 min</span><span class="ep__t">Antes dela</span></span><img src="assets/fundo-1-praia.jpg" alt="" width="112" height="68" decoding="async"></button></li>
+        <li><button class="ep" type="button" data-n="02" data-t="A praia" data-bg="assets/fundo-2-ondas.jpg" data-syn="Uma casa que não a queria e um mar que respondeu."><span class="ep__x"><span class="ep__n">02</span><span class="ep__m">1 min</span><span class="ep__t">A praia</span></span><img src="assets/fundo-2-ondas.jpg" alt="" width="112" height="68" decoding="async"></button></li>
+        <li><button class="ep" type="button" data-n="03" data-t="Uma deles" data-bg="assets/fundo-3-mata.jpg" data-syn="Dias vagando, até um garoto de olhos dourados reconhecer o que ela era."><span class="ep__x"><span class="ep__n">03</span><span class="ep__m">1 min</span><span class="ep__t">Uma deles</span></span><img src="assets/fundo-3-mata.jpg" alt="" width="112" height="68" decoding="async"></button></li>
+        <li><button class="ep" type="button" data-n="04" data-t="Gente" data-bg="assets/fundo-4-agua-luz.jpg" data-syn="Tifão, o Velocino de Ouro e o preço de buscá-lo."><span class="ep__x"><span class="ep__n">04</span><span class="ep__m">1 min</span><span class="ep__t">Gente</span></span><img src="assets/fundo-4-agua-luz.jpg" alt="" width="112" height="68" decoding="async"></button></li>
+        <li><button class="ep" type="button" data-n="05" data-t="Do outro lado" data-bg="assets/fundo-5-mar-profundo.jpg" data-syn="Cronos, a revolução e um olho a menos."><span class="ep__x"><span class="ep__n">05</span><span class="ep__m">1 min</span><span class="ep__t">Do outro lado</span></span><img src="assets/fundo-5-mar-profundo.jpg" alt="" width="112" height="68" decoding="async"></button></li>
+        <li><button class="ep" type="button" data-n="06" data-t="As perdas" data-bg="assets/fundo-5-mar-profundo.jpg" data-syn="Evangeline voltou, mas não inteira."><span class="ep__x"><span class="ep__n">06</span><span class="ep__m">1 min</span><span class="ep__t">As perdas</span></span><img src="assets/retrato-evangeline.jpg" alt="" class="top" width="112" height="68" decoding="async"></button></li>
+        <li><button class="ep" type="button" data-n="07" data-t="O sonho" data-bg="assets/cena-sonho.jpg" data-syn="Poseidon numa poltrona no meio da água, e o presente de Circe."><span class="ep__x"><span class="ep__n">07</span><span class="ep__m">1 min</span><span class="ep__t">O sonho</span></span><img src="assets/cena-sonho.jpg" alt="" width="112" height="68" decoding="async"></button></li>
+        <li><button class="ep" type="button" data-n="08" data-t="O que sobrou" data-bg="assets/fundo-5-mar-profundo.jpg" data-syn="Sem os poderes do pai, sem a magia de Circe."><span class="ep__x"><span class="ep__n">08</span><span class="ep__m">1 min</span><span class="ep__t">O que sobrou</span></span><img src="assets/fundo-5-mar-profundo.jpg" alt="" width="112" height="68" decoding="async"></button></li>
+        <li><button class="ep" type="button" data-n="09" data-t="Hoje" data-bg="assets/fundo-6-caverna.jpg" data-syn="Uma caverna perto do mar e a mesma ambição."><span class="ep__x"><span class="ep__n">09</span><span class="ep__m">1 min</span><span class="ep__t">Hoje</span></span><img src="assets/fundo-6-caverna.jpg" alt="" width="112" height="68" decoding="async"></button></li>
+      </ol>
+    </nav>
+  </article>
+  <noscript><p class="credit"><a href="v1.html" style="color:inherit">Ler a história inteira numa página só</a></p></noscript>
+</main>
+
+<footer class="credit">
+  <p>Personagem original no universo de Percy Jackson, de Rick Riordan. Face claims e imagens de referência usadas sem fins comerciais.</p>
+</footer>
+
+<!-- leitor -->
+<dialog class="reader" id="leitor" aria-labelledby="r-titulo">
+  <div class="r-bg" aria-hidden="true"><img src="" alt=""></div>
+  <div class="r-veil" aria-hidden="true"></div>
+  <div class="r-grain" aria-hidden="true"></div>
+  <div class="voices" aria-hidden="true"></div>
+  <div class="flash" aria-hidden="true"></div>
+  <div class="r-bar">
+    <svg class="mark" role="img" aria-label="Marca do óbolo"><use href="#obolo"/></svg>
+    <span class="r-lab" aria-hidden="true"></span>
+    <button class="close" type="button" aria-label="Fechar episódio"><svg aria-hidden="true"><use href="#x"/></svg></button>
+  </div>
+  <article class="r-body"></article>
+  <div class="r-foot"></div>
+</dialog>
+
+<!-- ficha -->
+<dialog class="ficha" id="ficha" aria-labelledby="f-titulo">
+  <div class="f-in">
+    <div class="f-top">
+      <h2 id="f-titulo">Registro</h2>
+      <button class="close" type="button" aria-label="Fechar ficha"><svg aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <figure><img src="assets/retrato-cosima.jpg" alt="Retrato de Cosima, cabelo escuro e ondulado, jaqueta jeans" loading="lazy"></figure>
+    <dl>
+      <div><dt>Nome</dt><dd>Cosima Lynn Vaughn</dd></div>
+      <div><dt>Pai</dt><dd>Poseidon</dd></div>
+      <div><dt>Mãe</dt><dd>Amélia Rosalyn Vaughn</dd></div>
+      <div><dt>Avô</dt><dd>Thanatos</dd></div>
+      <div><dt>Poderes</dt><dd><s>controle da água</s> <span class="rv">revogado</span>; o mar ainda responde no limite do corpo</dd></div>
+      <div><dt>Magia</dt><dd>deixada por Circe, posta de lado</dd></div>
+      <div><dt>Marcas</dt><dd>óbolo de Thanatos no antebraço; maldição de Perséfone</dd></div>
+      <div><dt>Olho esquerdo</dt><dd>perdido com Cronos; olho de tigre de Circe</dd></div>
+      <div><dt>Lutou</dt><dd>guerra contra Tifão; busca do Velocino de Ouro</dd></div>
+      <div><dt>Lados</dt><dd>Acampamento Meio-Sangue, Cronos, Cornucópia, nenhum</dd></div>
+      <div><dt>Hoje</dt><dd>sozinha, numa caverna perto do mar</dd></div>
+      <div><dt>Quer</dt><dd>derrubar o Olimpo</dd></div>
+    </dl>
+  </div>
+</dialog>
+
+<!-- capítulos: texto da versão 1, sem alteração -->
+<template id="cap-01" data-bg="assets/fundo-1-praia.jpg">
+<p>Cosima Lynn Vaughn nunca teve uma vida comum, e talvez nunca tenha tido a chance. A história dela começa antes mesmo de ela nascer, com a mãe, Amélia Rosalyn Vaughn, uma ceifadora de Thanatos que via fantasmas desde muito jovem. Aos 18 anos, no meio de uma crise no Acampamento Meio-Sangue, Amélia conheceu Poseidon numa missão no Olimpo, e o que começou como um encontro virou um romance proibido. Naquela época, deuses não podiam ter filhos com mortais, muito menos os Três Grandes. Quando Thanatos descobriu que a filha estava grávida do deus do mar, a fúria dele foi silenciosa, mas terrível.</p>
+<p>Amélia fugiu do acampamento e se escondeu num vilarejo perto de uma floresta costeira. Lá conheceu Fênix, um homem grosso e controlador, que mantinha ela quase em cativeiro. A presença dele afastava os monstros, e por isso ela aguentou. Mas as vozes dos mortos não paravam, e aos poucos Amélia foi perdendo a noção do que era real. Cosima nasceu ali, numa casa que já estava quebrada. Thanatos esteve no parto como uma presença nas sombras e deixou no antebraço da recém-nascida uma tatuagem escura em forma de óbolo. Era a maldição dele: toda vez que Cosima sentisse dor, medo ou fúria forte demais, a marca queimaria, e as mesmas vozes que enlouqueceram a mãe viriam atrás dela.</p>
+</template>
+
+<template id="cap-02" data-bg="assets/fundo-2-ondas.jpg" data-burn data-voices="slow">
+<p>A infância foi o que dava pra ser. Cosima só se sentia viva perto da água, nas praias, nas piscinas, como se o mar abraçasse o que ninguém em casa abraçava. Fênix odiava ela, excluía dos jantares, chamava de aberração, e a mãe, fraca demais, nunca defendeu. Quando o meio-irmão nasceu, ela virou um estorvo de vez e passou a ser ameaçada de expulsão todos os dias. Até que um dia ela foi embora.</p>
+<p>Fugiu no meio da noite, sem destino, sem dinheiro e sem medo, e foi parar na praia. Quando tocou a água, o mar respondeu: as ondas subiram como muralhas, a marca no braço queimou e as vozes vieram. Foi a primeira vez que Cosima teve medo de si mesma.</p>
+</template>
+
+<template id="cap-03" data-bg="assets/fundo-3-mata.jpg">
+<p>Depois de dias vagando pela Califórnia, suja e com fome, ela viu um grupo de adolescentes sair da mata carregando espadas. Um garoto de olhos dourados encarou ela e disse que ela era uma deles. Assim Cosima chegou ao Acampamento Meio-Sangue e descobriu o que era: filha de Poseidon, neta de Thanatos, herdeira do mar e da morte ao mesmo tempo.</p>
+</template>
+
+<template id="cap-04" data-bg="assets/fundo-4-agua-luz.jpg">
+<p>O acampamento deu a ela o que ela nunca tinha tido: gente. Ela lutou na guerra contra Tifão, viu Dimitri Sherwood se sacrificar e virar uma árvore que passou a proteger o acampamento inteiro e, anos depois, esteve entre os que desobedeceram às ordens pra buscar o Velocino de Ouro e trazer ele de volta. Conseguiram, mas Quíron morreu.</p>
+</template>
+
+<template id="cap-05" data-bg="assets/fundo-5-mar-profundo.jpg" data-burn>
+<p>Cosima, que nunca foi de aceitar as coisas como estavam, foi buscar do outro lado o que os deuses nunca deram a ela, e por isso se juntou a Cronos. O titã prometeu um jeito de cobrar o Olimpo por tudo o que tinham feito com a família dela, e ela acreditou. Pagou com o olho esquerdo. Foi ao lado de Cronos que entendeu que trocar um tirano por outro não era vingança nenhuma.</p>
+<p>Quando as coisas com Cronos não deram certo, ela não voltou atrás. Foi Cosima quem começou a revolução. Depois da Ilha de Polifemo, o grupo se dividiu de vez: os pacifistas ficaram no acampamento, e os revolucionários foram pra Cornucópia, convencidos de que conviver com os deuses era aceitar a morte da própria espécie. Por um tempo, a Cornucópia foi a casa dela. Mas nem a revolução coube em Cosima, e um dia ela saiu dali também.</p>
+</template>
+
+<template id="cap-06" data-bg="assets/fundo-5-mar-profundo.jpg" data-burn data-voices="fast">
+<p>Mas o que mais marcou a vida dela foram as perdas. Evangeline foi a primeira namorada, a primeira pessoa que olhou pra marca no braço dela sem medo. Quando Evangeline morreu, Cosima não aceitou. Se trancou e mergulhou numa feitiçaria que nenhum semideus deveria tocar, ignorou todos os avisos e conseguiu trazer ela de volta.</p>
+<figure class="eva" title="Evangeline">
+  <img src="assets/retrato-evangeline.jpg" alt="Reflexo de Evangeline, loira, quase apagado">
+  <figcaption>você não me deixou descansar</figcaption>
+</figure>
+<p>Só que Evangeline não voltou inteira. Voltou como espírito, preso entre os vivos e o submundo, e passou meses atormentando Cosima: sussurrava, aparecia nos reflexos, cobrava o descanso que Cosima tinha tirado dela. Até que um dia voltou pro submundo sozinha.</p>
+<p class="deaths">Depois dela, morreram <span class="death">o sátiro que cuidava de Cosima</span>, <span class="death">a segunda garota que ela amou</span> e <span class="death">o melhor amigo</span>. Zeus fazia questão de marcar presença em cada enterro com um trovão no céu limpo, e Thanatos seguia cobrando a dívida da família em silêncio. Além da marca dele, Cosima carregava a maldição de Perséfone, e as duas queimavam juntas sempre que o mundo apertava.</p>
+</template>
+
+<template id="cap-07" data-bg="assets/cena-sonho.jpg">
+<p>O olho que ficou com Cronos nunca voltou. Numa viagem pelo mar, ela sonhou com Poseidon sentado numa poltrona no meio da água, velho e indiferente, e despejou nele tudo o que guardava: a mãe enlouquecendo, a maldição, Thanatos, as mortes. Ele falou com ela usando o rosto de Oscar. Falou em causa e efeito, em crianças quebradas pelo Olimpo e numa criança que nunca conheceu o medo.</p>
+<svg class="eye" viewBox="0 0 120 60" aria-hidden="true">
+  <defs><radialGradient id="ir" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#e3a83c"/><stop offset="1" stop-color="#7a4a12"/></radialGradient></defs>
+  <path d="M4 30C22 8 42 4 60 4s38 4 56 26C98 52 78 56 60 56S22 52 4 30z" fill="none" stroke="#e3a83c" stroke-width="2"/>
+  <circle cx="60" cy="30" r="20" fill="url(#ir)"/>
+  <ellipse cx="60" cy="30" rx="3.4" ry="15" fill="#120a04"/>
+</svg>
+<p class="circe">Ela acordou encharcada, com a nuca queimando, e o barco tinha chegado sozinho aonde ela queria. Lá, Circe deu a ela um <span class="tig">olho de tigre, dourado</span>, que só aparece quando Cosima usa os poderes que a feiticeira deixou nela. Quando a magia apaga, o lugar volta a ficar vazio.</p>
+</template>
+
+<template id="cap-08" data-bg="assets/fundo-5-mar-profundo.jpg">
+<p>Com o tempo, ela perdeu até o que era dela. Os poderes de Poseidon foram revogados, e a filha do mar deixou de controlar a água. Só quando força muito, até o limite do corpo, alguma coisa ainda responde, porque o mar continua respeitando ela, mesmo que o pai não respeite.</p>
+<p>A magia de Circe ela também deixou de lado, e por isso o olho de tigre quase nunca aparece. Sem a ajuda de nenhum dos lados, Cosima teve que aprender algo de que nunca tinha precisado de verdade: lutar com espada, com os punhos, com o próprio corpo. Tudo o que conquista agora, conquista sozinha.</p>
+</template>
+
+<template id="cap-09" data-bg="assets/fundo-6-caverna.jpg">
+<p>Hoje Cosima vive sozinha numa caverna perto do mar, amaldiçoada pelos deuses, longe do acampamento e da revolução que ela mesma começou. A ambição é a mesma de sempre: derrubar o Olimpo, agora do jeito dela e sem ninguém do lado.</p>
+</template>
+
+<script>
+{
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  // sem linha terminando em palavra curta (script da versão 1; o lookbehind
+  // pega também palavras curtas seguidas, como "e as" e "que o")
+  const short = /(?<=^|\s)(a|as|o|os|e|é|à|ao|de|da|do|das|dos|em|no|na|um|uma|pra|que|se|com|por|sem|nem|mas)\s+(?=\S)/gi;
+  const glue = s => s.replace(short, (m, word) => word + '\u00a0');
+  const glueEl = root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n; while (n = w.nextNode()) n.nodeValue = glue(n.nodeValue);
+  };
+
+  const card = $('#card');
+  const btns = $$('.ep');
+  const eps = btns.map(b => ({
+    n: b.dataset.n, t: b.dataset.t, bg: b.dataset.bg, thumb: $('img', b).getAttribute('src'),
+    syn: b.dataset.syn, tpl: $('#cap-' + b.dataset.n)
+  }));
+  const media = $$('.media img');
+  const syn = $('#syn');
+  const status = $('#status');
+  const play = $('.play');
+  const nextBtn = $('.next');
+  const SERIES = syn.textContent;
+  let cur = 0, touched = false;
+
+  [syn, $('.ficha dl'), $('.credit'), ...$$('.ep__t')].forEach(glueEl);
+
+  // ---------- trocar episódio no card ----------
+  const select = (i, { quiet = false } = {}) => {
+    cur = i;
+    const e = eps[i], nx = eps[(i + 1) % eps.length];
+    btns.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    $('.now__n').textContent = e.n;
+    $('.now__t').textContent = e.t;
+    play.setAttribute('aria-label', `Ler episódio ${e.n}: ${e.t}`);
+    nextBtn.setAttribute('aria-label', i === eps.length - 1 ? `Voltar ao episódio ${nx.n}: ${nx.t}` : `Próximo episódio: ${nx.t}`);
+    card.toggleAttribute('data-burn', e.tpl.hasAttribute('data-burn'));
+
+    const text = glue(touched ? e.syn : SERIES);
+    if (syn.textContent !== text) {
+      syn.classList.add('out');
+      setTimeout(() => { syn.textContent = text; syn.classList.remove('out'); }, calm ? 0 : 220);
+    }
+
+    const [front, back] = media[0].classList.contains('on') ? media : [media[1], media[0]];
+    if (!front.src.endsWith(e.bg)) {
+      back.src = e.bg;
+      (back.decode ? back.decode() : Promise.resolve()).catch(() => {}).then(() => {
+        if (cur !== i) return;
+        back.classList.add('on'); front.classList.remove('on');
+      });
+    }
+    if (!quiet) status.textContent = `Episódio ${e.n}, ${e.t}, selecionado.`;
+  };
+
+  btns.forEach((b, i) => b.addEventListener('click', () => {
+    touched = true;
+    select(i);
+    history.replaceState(null, '', '#ep-' + eps[i].n);
+    // no celular a lista fica embaixo: volta pro card pra ver a troca
+    const r = card.getBoundingClientRect();
+    if (r.top < -120) card.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  }));
+  nextBtn.addEventListener('click', () => { touched = true; select((cur + 1) % eps.length); history.replaceState(null, '', '#ep-' + eps[cur].n); });
+
+  // ---------- ficha ----------
+  const ficha = $('#ficha');
+  $('.menu').addEventListener('click', () => ficha.showModal());
+  $('.close', ficha).addEventListener('click', () => ficha.close());
+  ficha.addEventListener('click', ev => { if (ev.target === ficha) ficha.close(); });
+
+  // ---------- leitor ----------
+  const reader = $('#leitor');
+  const body = $('.r-body', reader);
+  const foot = $('.r-foot', reader);
+  const veil = $('.r-veil', reader);
+  const box = $('.voices', reader);
+  const flash = $('.flash', reader);
+  const lab = $('.r-lab', reader);
+  const bgImg = $('.r-bg img', reader);
+  let pushed = false, watchers = [], timers = [];
+
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const watch = (cb, opts) => { const io = new IntersectionObserver(cb, opts); watchers.push(io); return io; };
+  const strike = () => { flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); };
+
+  // frases que sobem
+  const lines = ['deixa eu descansar', 'você é igual à sua mãe', 'aberração', 'a dívida é da família',
+    'filha do mar, neta da morte', 'você trouxe ela de volta', 'ninguém fica', 'a gente te vê',
+    'o trovão é pra você', 'quem vai ser o próximo?', 'você devia ter deixado ela ir', 'o mar não te salva'];
+  let voiceTimer = null;
+  const spawn = () => {
+    const s = document.createElement('span');
+    s.className = 'v';
+    s.textContent = lines[Math.floor(Math.random() * lines.length)];
+    s.style.left = (4 + Math.random() * 70) + '%';
+    s.style.setProperty('--t', (8 + Math.random() * 6) + 's');
+    s.style.setProperty('--x', (Math.random() * 60 - 30) + 'px');
+    s.style.setProperty('--o', (0.25 + Math.random() * 0.4).toFixed(2));
+    box.appendChild(s);
+    s.addEventListener('animationend', () => s.remove());
+  };
+  const voices = m => {
+    clearInterval(voiceTimer); voiceTimer = null;
+    if (!m || calm) return;
+    spawn();
+    voiceTimer = setInterval(spawn, m === 'fast' ? 1100 : 2600);
+  };
+
+  // escurece conforme desce
+  const depth = () => {
+    const max = reader.scrollHeight - reader.clientHeight;
+    const k = max > 0 ? reader.scrollTop / max : 0;
+    veil.style.opacity = (0.5 + k * 0.38).toFixed(3);
+  };
+  reader.addEventListener('scroll', depth, { passive: true });
+
+  const teardown = () => {
+    watchers.forEach(io => io.disconnect()); watchers = [];
+    timers.forEach(clearTimeout); timers = [];
+    voices(null); box.textContent = '';
+  };
+
+  const render = i => {
+    teardown();
+    const e = eps[i], tpl = e.tpl, last = i === eps.length - 1;
+    reader.toggleAttribute('data-burn', tpl.hasAttribute('data-burn'));
+    bgImg.src = tpl.dataset.bg;
+    lab.textContent = `Episódio ${e.n} · ${e.t}`;
+
+    body.textContent = '';
+    const head = document.createElement('header');
+    head.className = 'r-head';
+    head.innerHTML = `<p class="r-num" aria-hidden="true"></p><h2 id="r-titulo"></h2>`;
+    head.firstChild.textContent = e.n;
+    head.lastChild.textContent = e.t;
+    body.append(head, tpl.content.cloneNode(true));
+    glueEl(body);
+
+    foot.textContent = '';
+    $$('.end, .r-out', reader).forEach(el => el.remove());
+    if (last) {
+      const end = document.createElement('section');
+      end.className = 'end';
+      end.innerHTML = '<p>E ela quer isso, cansada.</p>';
+      const out = document.createElement('div');
+      out.className = 'r-out';
+      out.innerHTML = '<button class="r-back" type="button">Voltar aos episódios</button>';
+      foot.after(end, out);
+      $('.r-back', out).addEventListener('click', closeReader);
+      watch(es => es.forEach(x => x.isIntersecting && x.target.classList.add('in')), { threshold: 0.6 }).observe($('p', end));
+    } else {
+      const nx = eps[i + 1];
+      foot.innerHTML = `<button class="r-next" type="button"><span><small>Próximo episódio</small><strong></strong></span><img alt="" src=""></button>`;
+      $('strong', foot).textContent = `${nx.n} ${nx.t}`;
+      $('img', foot).src = nx.thumb;
+      $('.r-next', foot).addEventListener('click', () => {
+        select(i + 1, { quiet: true });
+        history.replaceState(history.state, '', '#ler-' + nx.n);
+        render(i + 1);
+        $('.close', reader).focus();
+      });
+    }
+
+    // textos aparecem
+    reader.classList.toggle('reveal', !calm);
+    const show = watch(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); show.unobserve(x.target); } }), { threshold: 0.15 });
+    [...body.children].forEach(el => el !== head && show.observe(el));
+
+    voices(tpl.dataset.voices || null);
+
+    // trovão a cada morte
+    const deaths = $$('.death', body);
+    if (deaths.length) {
+      const thunder = watch(es => {
+        if (!es.some(x => x.isIntersecting)) return;
+        thunder.disconnect();
+        deaths.forEach((d, k) => later(() => {
+          d.classList.add('hit');
+          if (!calm) strike();
+          later(() => d.classList.remove('hit'), 900);
+        }, 700 + k * 1300));
+      }, { threshold: 0.7 });
+      thunder.observe($('.deaths', body));
+    }
+
+    // evangeline some quando você tenta olhar
+    const eva = $('.eva', body);
+    if (eva) {
+      let t = null;
+      const vanish = () => { eva.classList.add('gone'); clearTimeout(t); t = setTimeout(() => eva.classList.remove('gone'), 4000); };
+      eva.addEventListener('pointerenter', vanish);
+      eva.addEventListener('click', vanish);
+    }
+
+    // olho de tigre acende e apaga
+    const eye = $('.eye', body), circe = $('.circe', body);
+    if (eye && circe) {
+      let lit = false;
+      watch(es => es.forEach(x => {
+        if (x.isIntersecting && !lit) {
+          lit = true;
+          eye.classList.add('lit'); circe.classList.add('lit-t');
+          later(() => { eye.classList.remove('lit'); circe.classList.remove('lit-t'); }, 2800);
+        } else if (!x.isIntersecting) lit = false;
+      }), { threshold: 0.6 }).observe(circe);
+    }
+
+    reader.scrollTop = 0;
+    depth();
+  };
+
+  const openReader = (i, push = true) => {
+    select(i, { quiet: true });
+    render(i);
+    if (!reader.open) reader.showModal();
+    $('.close', reader).focus();
+    if (push) { history.pushState({ leitor: true }, '', '#ler-' + eps[i].n); pushed = true; }
+  };
+  function closeReader() { reader.close(); }
+
+  play.addEventListener('click', () => { touched = true; openReader(cur); });
+  $('.close', reader).addEventListener('click', closeReader);
+  // fechar (botão, Esc ou voltar do celular) desfaz a entrada do histórico
+  reader.addEventListener('close', () => {
+    teardown();
+    if (pushed) { pushed = false; if (history.state && history.state.leitor) { history.back(); } }
+    else history.replaceState(null, '', '#ep-' + eps[cur].n);
+    play.focus();
+  });
+  addEventListener('popstate', () => {
+    if (reader.open) { pushed = false; reader.close(); }
+    if (!(history.state && history.state.leitor)) history.replaceState(null, '', '#ep-' + eps[cur].n);
+  });
+
+  // ---------- link direto: #ep-03 ou #ler-03 ----------
+  const m = location.hash.match(/^#(ep|ler)-(\d\d)$/);
+  const start = m ? eps.findIndex(e => e.n === m[2]) : -1;
+  if (start >= 0) {
+    touched = true;
+    select(start, { quiet: true });
+    if (m[1] === 'ler') openReader(start, false);
+  } else select(0, { quiet: true });
+}
+</script>
+</body>
+</html>
