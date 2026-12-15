@@ -281,13 +281,11 @@ dialog::backdrop{background:rgba(4,7,8,.72)}
 .rab.in{position:relative;left:auto;top:auto;display:inline-block;width:var(--iw);height:.62em;margin-left:.3em;vertical-align:-.04em;transform:none}
 .rab.at{left:var(--ax);top:var(--ay);width:var(--aw);height:var(--ah)}
 .tx.fc{width:fit-content;max-width:calc(var(--w,76) * 1cqw)}
-/* contracapa riscada: Xs compridos e iniciais escritas por cima duas vezes */
-.rab.risca{height:calc(var(--h) * 1%);color:rgba(228,216,188,.5);opacity:1}
-.rab.risca path{vector-effect:non-scaling-stroke;stroke-width:1.7px}
-.rab.risca path:nth-child(even){stroke-width:.9px}
-.iniciais{position:absolute;z-index:4;left:0;right:0;top:72%;margin:0;text-align:center;transform:rotate(-7deg);
-  font:400 calc(17cqw / var(--tz,1))/1 "Reenie Beanie",cursive;letter-spacing:.04em;color:rgba(236,226,200,.86);
-  text-shadow:.35cqw .2cqw 0 rgba(236,226,200,.45),-.25cqw .3cqw 0 rgba(236,226,200,.3)}
+/* última página: Xs compridos e iniciais, a caneta */
+.rab.risca{height:calc(var(--h) * 1%);color:var(--tinta);opacity:.85}
+.iniciais{position:absolute;z-index:4;left:5%;top:46%;margin:0;transform:rotate(-8deg);
+  font:400 calc(14cqw / var(--tz,1))/1 "Reenie Beanie",cursive;letter-spacing:.04em;color:var(--tinta);
+  text-shadow:.3cqw .15cqw 0 rgba(38,44,69,.35)}
 .it{-webkit-user-drag:none;position:absolute;z-index:3;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);
   width:calc(var(--w) * 1.12%);margin:calc(var(--w) * -.06%) 0 0 calc(var(--w) * -.06%);height:auto;max-width:none;
   transform:rotate(calc(var(--r) * 1deg))}
@@ -494,9 +492,9 @@ dialog::backdrop{background:rgba(4,7,8,.72)}
     <svg class="rab" viewBox="0 0 90 90" aria-hidden="true" style="--x:86;--y:1.5;--w:7;--r:-6"><use href="#r-xis"/></svg>
     <p class="tx nota verm fc" style="--l:0;--x:14;--w:68;--r:-2">oscar. não esquecer.<svg class="rab at verm" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" style="--ax:-2%;--ay:84%;--aw:104%;--ah:.45em;--r:0"><use href="#r-sublinha"/></svg></p>
     <p class="tx cit" style="--l:1">"Medo forjado em obediência, em fé."</p>
-    <p class="tx nota verm" style="--l:3;--x:46;--w:46">fé em quem? nele?</p>
+    <p class="tx nota verm" style="--l:3;--x:50;--w:42">fé ao olimpo</p>
     <p class="tx cit" style="--l:5">"anos atrás escolhi uma criança, cheia de dor e ira. Uma criança que nunca conheceu o medo."</p>
-    <p class="tx nota verm fc" style="--l:10;--x:18;--w:70"><del>sou eu</del> eu conheço o medo.<svg class="rab at verm" viewBox="0 0 160 60" preserveAspectRatio="none" aria-hidden="true" style="--ax:calc(100% + .3em);--ay:-.15em;--aw:2.4em;--ah:1.1em;--r:6"><use href="#r-raiva"/></svg></p>
+    <p class="tx nota verm" style="--l:10;--x:16;--w:72"><del>sou eu</del> tentei lembrar de um medo meu. não achei.<svg class="rab in verm" viewBox="0 0 160 60" preserveAspectRatio="none" aria-hidden="true" style="--iw:1.9em"><use href="#r-raiva"/></svg></p>
     <p class="tx cit" style="--l:12">"Do que uma alma assim seria capaz?"</p>
     <p class="tx nota verm" style="--l:15;--x:18;--w:72">acho que ele perguntou isso pra ele mesmo.</p>
   </div>
@@ -528,12 +526,12 @@ dialog::backdrop{background:rgba(4,7,8,.72)}
     <img class="it" src="assets/diario/bilhete-papelao.webp" alt="Bilhete em papelão: I am excited to see how our story turns out. I think it&#x27;s going to be a really good one. I hope it never ends." style="--x:36;--y:54;--w:54;--r:6">
     <i class="fita" style="--x:52;--y:52;--w:22;--r:-8"></i>
     <img class="it" src="assets/diario/broche.webp" alt="" style="--x:6;--y:66;--w:30;--r:-12">
+    <svg class="rab risca" viewBox="0 0 90 90" preserveAspectRatio="none" aria-hidden="true" style="--x:70;--y:3;--w:24;--h:44;--r:-3"><path d="M10.0 8.0C15.8 13.5 33.0 28.4 45.0 41.1C57.0 53.7 75.8 76.8 82.0 84.0" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M14.0 12.0C19.5 17.8 36.3 35.7 47.0 47.0C57.7 58.3 72.8 74.5 78.0 80.0" stroke-width="0.9" vector-effect="non-scaling-stroke"/><path d="M80.0 10.0C74.0 15.8 56.0 33.1 44.0 45.1C32.0 57.1 14.0 75.8 8.0 82.0" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M76.0 14.0C71.0 19.7 56.7 37.3 46.0 48.0C35.3 58.7 17.7 73.0 12.0 78.0" stroke-width="0.9" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="rab risca" viewBox="0 0 90 90" preserveAspectRatio="none" aria-hidden="true" style="--x:74;--y:8;--w:20;--h:40;--r:6"><path d="M10.0 8.0C15.8 13.5 33.0 28.4 45.0 41.1C57.0 53.7 75.8 76.8 82.0 84.0" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M14.0 12.0C19.5 17.8 36.3 35.7 47.0 47.0C57.7 58.3 72.8 74.5 78.0 80.0" stroke-width="0.9" vector-effect="non-scaling-stroke"/><path d="M80.0 10.0C74.0 15.8 56.0 33.1 44.0 45.1C32.0 57.1 14.0 75.8 8.0 82.0" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M76.0 14.0C71.0 19.7 56.7 37.3 46.0 48.0C35.3 58.7 17.7 73.0 12.0 78.0" stroke-width="0.9" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="rab risca" viewBox="0 0 90 90" preserveAspectRatio="none" aria-hidden="true" style="--x:4;--y:86;--w:30;--h:12;--r:-4"><path d="M10.0 8.0C15.8 13.5 33.0 28.4 45.0 41.1C57.0 53.7 75.8 76.8 82.0 84.0" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M14.0 12.0C19.5 17.8 36.3 35.7 47.0 47.0C57.7 58.3 72.8 74.5 78.0 80.0" stroke-width="0.9" vector-effect="non-scaling-stroke"/><path d="M80.0 10.0C74.0 15.8 56.0 33.1 44.0 45.1C32.0 57.1 14.0 75.8 8.0 82.0" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M76.0 14.0C71.0 19.7 56.7 37.3 46.0 48.0C35.3 58.7 17.7 73.0 12.0 78.0" stroke-width="0.9" vector-effect="non-scaling-stroke"/></svg>
+    <p class="iniciais">D + C + L</p>
   </div>
   <div class="pg pg--contra" data-nome="contracapa">
-    <svg class="rab risca" viewBox="0 0 90 90" preserveAspectRatio="none" aria-hidden="true" style="--x:12;--y:5;--w:58;--h:56;--r:-4"><path d="M10.0 8.0C15.8 13.5 33.0 28.4 45.0 41.1C57.0 53.7 75.8 76.8 82.0 84.0" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M14.0 12.0C19.5 17.8 36.3 35.7 47.0 47.0C57.7 58.3 72.8 74.5 78.0 80.0" stroke-width="0.9" vector-effect="non-scaling-stroke"/><path d="M80.0 10.0C74.0 15.8 56.0 33.1 44.0 45.1C32.0 57.1 14.0 75.8 8.0 82.0" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M76.0 14.0C71.0 19.7 56.7 37.3 46.0 48.0C35.3 58.7 17.7 73.0 12.0 78.0" stroke-width="0.9" vector-effect="non-scaling-stroke"/></svg>
-    <svg class="rab risca" viewBox="0 0 90 90" preserveAspectRatio="none" aria-hidden="true" style="--x:36;--y:10;--w:52;--h:52;--r:7"><path d="M10.0 8.0C15.8 13.5 33.0 28.4 45.0 41.1C57.0 53.7 75.8 76.8 82.0 84.0" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M14.0 12.0C19.5 17.8 36.3 35.7 47.0 47.0C57.7 58.3 72.8 74.5 78.0 80.0" stroke-width="0.9" vector-effect="non-scaling-stroke"/><path d="M80.0 10.0C74.0 15.8 56.0 33.1 44.0 45.1C32.0 57.1 14.0 75.8 8.0 82.0" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M76.0 14.0C71.0 19.7 56.7 37.3 46.0 48.0C35.3 58.7 17.7 73.0 12.0 78.0" stroke-width="0.9" vector-effect="non-scaling-stroke"/></svg>
-    <svg class="rab risca" viewBox="0 0 90 90" preserveAspectRatio="none" aria-hidden="true" style="--x:20;--y:36;--w:34;--h:30;--r:-12"><path d="M10.0 8.0C15.8 13.5 33.0 28.4 45.0 41.1C57.0 53.7 75.8 76.8 82.0 84.0" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M14.0 12.0C19.5 17.8 36.3 35.7 47.0 47.0C57.7 58.3 72.8 74.5 78.0 80.0" stroke-width="0.9" vector-effect="non-scaling-stroke"/><path d="M80.0 10.0C74.0 15.8 56.0 33.1 44.0 45.1C32.0 57.1 14.0 75.8 8.0 82.0" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M76.0 14.0C71.0 19.7 56.7 37.3 46.0 48.0C35.3 58.7 17.7 73.0 12.0 78.0" stroke-width="0.9" vector-effect="non-scaling-stroke"/></svg>
-    <p class="iniciais">D + C + L</p>
   </div>
 </template>
 
