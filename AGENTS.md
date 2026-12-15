@@ -4,7 +4,8 @@ Site estático (HTML, CSS e JS puros, sem build) que apresenta a Cosima Lynn Vau
 
 ## Arquivos
 
-- `index.html`: versão 1, que já funciona. É uma página de rolagem em "descida", da praia até a caverna, e a tela escurece conforme desce. **É a fonte do texto: reaproveite os capítulos daqui e não reescreva nada.**
+- `index.html`: versão 2 (página de série). A versão 1 está em `v1.html`.
+- `v1.html`: versão 1, que já funciona. É uma página de rolagem em "descida", da praia até a caverna, e a tela escurece conforme desce. **É a fonte do texto: os capítulos vêm daqui e não se reescreve nada.**
 - `referencia-layout.jpg`: referência visual da versão 2.
 - `assets/`:
   - `fundo-1-praia.jpg`, `fundo-2-ondas.jpg`, `fundo-3-mata.jpg`, `fundo-4-agua-luz.jpg`, `fundo-5-mar-profundo.jpg`, `fundo-6-caverna.jpg`: fundos, todos com mais ou menos 736 px de largura. Escureça, desfoque de leve e coloque granulado para disfarçar a baixa resolução.
@@ -20,11 +21,11 @@ Refazer o site no formato de página de série de streaming, como em `referencia
 - **Card principal:** cantos arredondados. A metade esquerda tem a imagem do episódio atual, dessaturada, e a direita é um painel escuro.
 - **Figura:** `cosima-recorte.png` grande, no centro, estourando a borda de cima do card.
 - **Círculos:** linhas finas e concêntricas atrás da figura, como na referência. Elas lembram a moeda do óbolo.
-- **Título:** "COSIMA" em sans condensada, grossa e em caixa alta (Oswald ou Bebas Neue, pelo Google Fonts). Embaixo vai uma sinopse curta.
+- **Título:** "COSIMA" em Cinzel 900 (Google Fonts), pontuda e em caixa alta. Os números e os outros títulos usam a mesma fonte. Embaixo vai uma sinopse curta.
 - **Episódio atual:** no rodapé do card, o número grande (01), o nome do episódio e uma seta para o próximo.
 - **Play:** botão circular preto saindo pela borda esquerda do card. Ele abre o leitor do episódio.
 - **Canto superior esquerdo:** a marca do óbolo, que já existe em SVG no `index.html`.
-- **Canto superior direito:** os selos "OC" e "RP" e um botão de menu que abre a ficha da personagem.
+- **Canto superior direito:** só o botão de menu, que abre a ficha da personagem (sem selos "OC" e "RP").
 - **Lista de episódios:** fica à direita, com número, título, tempo de leitura e uma miniatura que sai um pouco da borda direita do card, como na referência. Clicar num episódio troca a imagem, a sinopse e o número.
 - **Leitor:** abre por cima do card, escuro, com o texto completo do capítulo e o botão "próximo episódio" no fim. Os efeitos abaixo acontecem dentro dele.
 - **Fundo:** paleta verde-acinzentada e dessaturada, com granulado.
@@ -66,5 +67,5 @@ Copie do `index.html`, seção `.ficha`: nome, pai, mãe, avô, poderes (com "co
 - **Sons:** nenhum.
 - **Movimento:** tudo desliga com `prefers-reduced-motion`.
 - **Imagens:** nada de logos ou artes oficiais de Percy Jackson.
-- **Rodapé:** "Personagem original no universo de Percy Jackson, de Rick Riordan. Face claims e imagens de referência usadas sem fins comerciais."
+- **Rodapé:** "Personagem original no universo mitológico. Face claims e imagens de referência usadas sem fins comerciais."
 - **Acessibilidade:** alvos de toque de no mínimo 44 px, foco visível e nada de rolagem horizontal em 360 px.
