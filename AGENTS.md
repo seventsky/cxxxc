@@ -28,7 +28,7 @@ Refazer o site no formato de página de série de streaming, como em `referencia
 - **Play:** botão circular preto saindo pela borda esquerda do card. Ele abre o leitor do episódio.
 - **Canto superior esquerdo:** a marca do óbolo, que já existe em SVG no `index.html`.
 - **Canto superior direito:** só o botão de menu, que abre a ficha da personagem (sem selos "OC" e "RP").
-- **Lista de episódios:** fica à direita, com número, título, tempo de leitura e uma miniatura que sai um pouco da borda direita do card, como na referência. Clicar num episódio troca a imagem, a sinopse e o número.
+- **Lista de episódios:** fica à direita, com número, título, tempo de leitura e uma miniatura que sai um pouco da borda direita do card, como na referência. Clicar num episódio abre a história dele no leitor (e o card atrás troca a imagem, a sinopse e o número).
 - **Leitor:** abre por cima do card, escuro, com o texto completo do capítulo e o botão "próximo episódio" no fim. Os efeitos abaixo acontecem dentro dele.
 - **Fundo:** paleta azul: marinho quase preto, cobalto e osso (tirada das imagens de referência da autora), com granulado. As fotos mantêm as cores delas.
 - **Celular primeiro (390 px):** o card fica vertical (figura, título, sinopse e play), e a lista de episódios fica embaixo.
@@ -39,7 +39,7 @@ Refazer o site no formato de página de série de streaming, como em `referencia
 |---|---|---|---|---|
 | 01 | Antes dela | praia | praia | A filha de Thanatos, um deus do mar e uma marca deixada no parto. |
 | 02 | A praia | ondas | ondas | Uma casa que não a queria e um mar que respondeu. |
-| 03 | Uma deles | mata | mata | Dias vagando, até um garoto de olhos dourados reconhecer o que ela era. |
+| 03 | Meio-sangue | mata | mata | Dias vagando, até um garoto de olhos dourados reconhecer o que ela era. |
 | 04 | Gente | água com luz | água com luz | Tifão, o Velocino de Ouro e o preço de buscá-lo. |
 | 05 | Do outro lado | mar profundo | mar profundo | Cronos, a revolução e um olho a menos. |
 | 06 | As perdas | mar profundo | retrato-evangeline | Evangeline voltou, mas não inteira. |

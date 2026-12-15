@@ -441,7 +441,7 @@ dialog::backdrop{background:rgba(3,5,12,.72)}
       <ol>
         <li><button class="ep" type="button" data-n="01" data-t="Antes dela" data-bg="assets/fundo-1-praia.jpg" data-syn="A filha de Thanatos, um deus do mar e uma marca deixada no parto."><span class="ep__x"><span class="ep__n">01</span><span class="ep__m">2 min</span><span class="ep__t">Antes dela</span></span><img src="assets/fundo-1-praia.jpg" alt="" width="112" height="68" decoding="async"></button></li>
         <li><button class="ep" type="button" data-n="02" data-t="A praia" data-bg="assets/fundo-2-ondas.jpg" data-syn="Uma casa que não a queria e um mar que respondeu."><span class="ep__x"><span class="ep__n">02</span><span class="ep__m">1 min</span><span class="ep__t">A praia</span></span><img src="assets/fundo-2-ondas.jpg" alt="" width="112" height="68" decoding="async"></button></li>
-        <li><button class="ep" type="button" data-n="03" data-t="Uma deles" data-bg="assets/fundo-3-mata.jpg" data-syn="Dias vagando, até um garoto de olhos dourados reconhecer o que ela era."><span class="ep__x"><span class="ep__n">03</span><span class="ep__m">1 min</span><span class="ep__t">Uma deles</span></span><img src="assets/fundo-3-mata.jpg" alt="" width="112" height="68" decoding="async"></button></li>
+        <li><button class="ep" type="button" data-n="03" data-t="Meio-sangue" data-bg="assets/fundo-3-mata.jpg" data-syn="Dias vagando, até um garoto de olhos dourados reconhecer o que ela era."><span class="ep__x"><span class="ep__n">03</span><span class="ep__m">1 min</span><span class="ep__t">Meio-sangue</span></span><img src="assets/fundo-3-mata.jpg" alt="" width="112" height="68" decoding="async"></button></li>
         <li><button class="ep" type="button" data-n="04" data-t="Gente" data-bg="assets/fundo-4-agua-luz.jpg" data-syn="Tifão, o Velocino de Ouro e o preço de buscá-lo."><span class="ep__x"><span class="ep__n">04</span><span class="ep__m">1 min</span><span class="ep__t">Gente</span></span><img src="assets/fundo-4-agua-luz.jpg" alt="" width="112" height="68" decoding="async"></button></li>
         <li><button class="ep" type="button" data-n="05" data-t="Do outro lado" data-bg="assets/fundo-5-mar-profundo.jpg" data-syn="Cronos, a revolução e um olho a menos."><span class="ep__x"><span class="ep__n">05</span><span class="ep__m">1 min</span><span class="ep__t">Do outro lado</span></span><img src="assets/fundo-5-mar-profundo.jpg" alt="" width="112" height="68" decoding="async"></button></li>
         <li><button class="ep" type="button" data-n="06" data-t="As perdas" data-bg="assets/fundo-5-mar-profundo.jpg" data-syn="Evangeline voltou, mas não inteira."><span class="ep__x"><span class="ep__n">06</span><span class="ep__m">1 min</span><span class="ep__t">As perdas</span></span><img src="assets/retrato-evangeline.jpg" alt="" class="top" width="112" height="68" decoding="async"></button></li>
@@ -787,14 +787,8 @@ dialog::backdrop{background:rgba(3,5,12,.72)}
     if (!quiet) status.textContent = `Episódio ${e.n}, ${e.t}, selecionado.`;
   };
 
-  btns.forEach((b, i) => b.addEventListener('click', () => {
-    touched = true;
-    select(i);
-    history.replaceState(null, '', '#ep-' + eps[i].n);
-    // no celular a lista fica embaixo: volta pro card pra ver a troca
-    const r = card.getBoundingClientRect();
-    if (r.top < -120) card.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-  }));
+  // tocar num episódio abre a história dele (o card atrás também troca)
+  btns.forEach((b, i) => b.addEventListener('click', () => { touched = true; openReader(i); }));
   nextBtn.addEventListener('click', () => { touched = true; select((cur + 1) % eps.length); history.replaceState(null, '', '#ep-' + eps[cur].n); });
 
   // ---------- ficha ----------
