@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#7f8e87">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Reenie+Beanie&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/cosima-recorte.png">
 <style>
 /* ---------- base ---------- */
@@ -60,7 +60,7 @@ abbr{text-decoration:none}
 .hero__bg .grain{z-index:3;opacity:.26}
 
 /* figura: estoura a borda de cima, presa nas laterais */
-.fig{position:absolute;inset:0;pointer-events:none;z-index:2;clip-path:inset(-240px 0 0 0)}
+.fig{position:absolute;inset:0;pointer-events:none;z-index:2;overflow-x:clip;clip-path:inset(-240px 0 0 0)}
 .fig img{position:absolute;bottom:0;left:44%;height:calc(100% + 58px);width:auto;max-width:none;transform:translateX(-60%);
   filter:saturate(.42) contrast(1.06) brightness(.93);-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
 
@@ -235,6 +235,80 @@ dialog::backdrop{background:rgba(4,7,8,.72)}
   .ficha figure{max-height:none;aspect-ratio:2/3;align-self:start}
 }
 
+/* ---------- diário ---------- */
+.diario{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:72px 20px 8px;overflow-x:clip;
+  --papel:#ebe3cf; --tinta:#262c45;
+  --couro:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' seed='4'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E")}
+.diario h2{font-size:clamp(34px,6vw,48px);font-weight:900;color:var(--page-ink);text-align:center;margin-bottom:36px}
+.book{--pw:min(calc(100vw - 40px),420px);--ratio:1.55;position:relative;width:var(--pw);height:calc(var(--pw) * var(--ratio));margin:0 auto;
+  touch-action:pan-y;cursor:pointer;outline-offset:10px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.book:focus-visible{outline:2px solid var(--page-ink)}
+.book__in{position:absolute;inset:0;perspective:2400px;transition:transform .8s var(--out)}
+.sombra{position:absolute;top:2%;bottom:-3%;left:4%;right:4%;border-radius:50%;background:rgba(12,20,16,.55);filter:blur(26px);transition:left .8s var(--out),right .8s var(--out)}
+.leaf{position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:left center;transform-style:preserve-3d;
+  container-type:inline-size;transition:transform .9s cubic-bezier(.35,.6,.2,1)}
+.leaf.virada{transform:rotateY(-180deg)}
+.leaf.fora{visibility:hidden}
+
+/* página */
+.pg{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--papel);border-radius:0 1.4cqw 1.4cqw 0;
+  --L:8cqw;--rt:18cqw;--fs:7cqw;
+  box-shadow:inset 0 0 6cqw rgba(120,90,50,.22)}
+.pg.verso{transform:rotateY(180deg);border-radius:1.4cqw 0 0 1.4cqw}
+.pg::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background-image:var(--grain);opacity:.18;mix-blend-mode:multiply}
+/* sombra da lombada */
+.pg::after{content:"";position:absolute;top:0;bottom:0;left:0;width:12cqw;pointer-events:none;z-index:6;background:linear-gradient(90deg,rgba(60,40,20,.18),rgba(60,40,20,0))}
+.pg.verso::after{left:auto;right:0;background:linear-gradient(270deg,rgba(60,40,20,.18),rgba(60,40,20,0))}
+.pg--linhas{background:
+  linear-gradient(90deg,transparent 11cqw,rgba(170,70,60,.3) 11cqw,rgba(170,70,60,.3) calc(11cqw + 1.5px),transparent calc(11cqw + 1.5px)),
+  linear-gradient(transparent calc(var(--L) - 1px),rgba(70,95,130,.22) calc(var(--L) - 1px)) 0 calc(var(--rt) - var(--L) + 1px)/100% var(--L) repeat-y,
+  url(assets/diario/papel-folhas.jpg) var(--lado,right) top/200% 100% no-repeat,
+  var(--papel)}
+.pg--guarda{background:#d9ccb0 url(assets/diario/papel-guarda.jpg) var(--lado,right) top/200% 100% no-repeat;box-shadow:inset 0 0 8cqw rgba(110,80,40,.3)}
+.pg.esq{--lado:left}.pg.dir{--lado:right}
+
+.nb{white-space:nowrap}
+.tx{position:absolute;z-index:2;left:14cqw;width:calc(var(--w,76) * 1cqw);top:calc(var(--rt) + (var(--l) - 1) * var(--L) - var(--L) * .78);margin:0;
+  font:400 var(--fs)/var(--L) "Reenie Beanie",cursive;color:var(--tinta);text-wrap:pretty;text-shadow:none}
+.it{-webkit-user-drag:none;position:absolute;z-index:3;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);height:auto;max-width:none;
+  transform:rotate(calc(var(--r) * 1deg));filter:drop-shadow(0 .8cqw 1cqw rgba(50,30,10,.32))}
+.it.foto{border:2.2cqw solid #f3efe6;border-bottom-width:6cqw}
+.it.lacre{filter:drop-shadow(0 .5cqw .6cqw rgba(40,10,0,.45))}
+.fita{position:absolute;z-index:4;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);height:5.4cqw;
+  transform:rotate(calc(var(--r) * 1deg));background:rgba(236,226,196,.72);box-shadow:0 .3cqw .6cqw rgba(60,40,10,.18);
+  clip-path:polygon(0 8%,4% 0,9% 10%,14% 2%,86% 0,91% 9%,96% 0,100% 12%,98% 92%,93% 100%,88% 90%,82% 100%,16% 100%,11% 91%,5% 100%,1% 88%)}
+
+/* capa e contracapa de couro */
+.pg--capa,.pg--contra{background:#3b2619 var(--couro);background-size:260px;background-blend-mode:soft-light;border-radius:0 2.2cqw 2.2cqw 0;
+  box-shadow:inset 0 0 10cqw rgba(0,0,0,.55),inset 1.6cqw 0 1.6cqw rgba(0,0,0,.35)}
+.pg--contra{border-radius:2.2cqw 0 0 2.2cqw;box-shadow:inset 0 0 10cqw rgba(0,0,0,.55),inset -1.6cqw 0 1.6cqw rgba(0,0,0,.35)}
+.pg--capa::before,.pg--contra::before{inset:4.5cqw;border:.5cqw dashed rgba(226,196,150,.38);border-radius:1.6cqw;background:none;opacity:1;mix-blend-mode:normal}
+.pg--capa::after,.pg--contra::after{display:none}
+.relevo{position:absolute;left:50%;top:44%;width:34cqw;height:34cqw;transform:translate(-50%,-50%);color:rgba(14,7,3,.55);
+  filter:drop-shadow(0 .35cqw 0 rgba(230,190,140,.22)) drop-shadow(0 -.25cqw 0 rgba(0,0,0,.4))}
+.tira{position:absolute;top:0;bottom:0;right:7cqw;width:13cqw;background:#2e1d12 var(--couro);background-size:200px;background-blend-mode:soft-light;
+  box-shadow:-.6cqw 0 1.2cqw rgba(0,0,0,.45);border-left:.3cqw solid rgba(0,0,0,.3)}
+.pg--capa .lacre{z-index:4}
+
+.d-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px}
+.d-ctrl button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#0b0e0d;color:var(--ink)}
+.d-ctrl button:disabled{opacity:.35;cursor:default}
+.d-ctrl svg{width:18px;height:18px}
+.d-prev svg{transform:scaleX(-1)}
+.d-pos{min-width:13ch;text-align:center;font:italic 400 16px/1.3 var(--text);color:var(--page-ink)}
+.d-ctrl button:focus-visible{outline:2px solid var(--page-ink);outline-offset:3px}
+
+@media (min-width:820px){
+  .book{--pw:clamp(320px,38vw,460px);--ratio:1.38;width:calc(var(--pw) * 2)}
+  .pg{--L:7.2cqw;--rt:17cqw;--fs:6.3cqw}
+  .leaf{left:50%;width:50%}
+  .book[data-pos="0"] .book__in{transform:translateX(-25%)}
+  .book[data-pos="fim"] .book__in{transform:translateX(25%)}
+  .book[data-pos="0"] .sombra{left:54%}
+  .book[data-pos="fim"] .sombra{right:54%}
+}
+
 /* ---------- sem movimento ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -315,6 +389,107 @@ dialog::backdrop{background:rgba(4,7,8,.72)}
   </article>
   <noscript><p class="credit"><a href="v1.html" style="color:inherit">Ler a história inteira numa página só</a></p></noscript>
 </main>
+
+<!-- diário -->
+<section class="diario" aria-labelledby="d-titulo">
+  <h2 id="d-titulo">Diário</h2>
+  <div class="book" tabindex="0" aria-roledescription="livro" aria-describedby="d-ajuda">
+    <div class="sombra" aria-hidden="true"></div>
+    <div class="book__in"></div>
+  </div>
+  <p class="sr" id="d-ajuda">Use as setas do teclado ou os botões abaixo para virar as páginas.</p>
+  <div class="d-ctrl">
+    <button class="d-prev" type="button" aria-label="Página anterior"><svg aria-hidden="true"><use href="#seta"/></svg></button>
+    <span class="d-pos" aria-live="polite">capa</span>
+    <button class="d-next" type="button" aria-label="Próxima página"><svg aria-hidden="true"><use href="#seta"/></svg></button>
+  </div>
+</section>
+
+<!-- páginas do diário: o texto vem da autora e não se altera -->
+<template id="paginas">
+  <div class="pg pg--capa" data-nome="capa">
+    <i class="tira" aria-hidden="true"></i>
+    <svg class="relevo" aria-hidden="true"><use href="#obolo"/></svg>
+    <img class="it lacre" src="assets/diario/lacre-ancora.webp" alt="" style="--x:80;--y:44;--w:26;--r:-8">
+  </div>
+
+  <div class="pg pg--guarda">
+    <img class="it" src="assets/diario/ex-libris.webp" alt="Ex-libris antigo: um esqueleto puxado pela mão de uma figura sobre um campo de flores" style="--x:15;--y:7;--w:68;--r:-2">
+    <i class="fita" style="--x:8;--y:6;--w:24;--r:-38"></i><i class="fita" style="--x:66;--y:57;--w:24;--r:-35"></i>
+    <img class="it" src="assets/diario/fita-viagem.webp" alt="" style="--x:24;--y:72;--w:66;--r:5">
+  </div>
+
+  <div class="pg pg--linhas">
+    <p class="tx" style="--l:1">você também acha que coragem é ausência de medo? mesmo que exista quem tenha medo de sentir coragem.</p>
+    <img class="it" src="assets/diario/mapa.webp" alt="" style="--x:16;--y:40;--w:60;--r:-5">
+    <i class="fita" style="--x:30;--y:39;--w:22;--r:4"></i>
+  </div>
+
+  <div class="pg pg--linhas">
+    <img class="it" src="assets/diario/chave.webp" alt="" style="--x:-4;--y:1;--w:84;--r:3">
+    <p class="tx" style="--l:9">Violet tinha a certeza de alguém que repete as mesmas palavras até ela virar religião.</p>
+    <img class="it" src="assets/diario/colar.webp" alt="" style="--x:6;--y:70;--w:36;--r:-10">
+    <img class="it lacre" src="assets/diario/lacre-rosa.webp" alt="" style="--x:66;--y:76;--w:24;--r:12">
+  </div>
+
+  <div class="pg pg--linhas">
+    <p class="tx" style="--l:1">e quando me perguntam sobre meu passado, eu nunca lembro das primaveras ou dos invernos. não lembro da rotina, nem de gostos idiotas. só lembro do que justifica o que eu sou hoje.</p>
+    <img class="it" src="assets/diario/postais.webp" alt="" style="--x:50;--y:57;--w:38;--r:6">
+    <i class="fita" style="--x:58;--y:55;--w:20;--r:-6"></i>
+  </div>
+
+  <div class="pg pg--linhas">
+    <img class="it" src="assets/diario/estrela.webp" alt="" style="--x:68;--y:4;--w:20;--r:-14">
+    <p class="tx" style="--l:5;--w:70">talvez a verdadeira melodia seja realmente a conversa entre as estrelas.</p>
+    <img class="it lacre" src="assets/diario/lacre-noite.webp" alt="" style="--x:12;--y:62;--w:38;--r:-9">
+    <img class="it" src="assets/diario/selo.webp" alt="" style="--x:60;--y:62;--w:26;--r:8">
+  </div>
+
+  <div class="pg pg--linhas">
+    <p class="tx" style="--l:1">você reconhece que toda harmonia pede um pouco de toque, e a sutileza em sílabas tortas consegue entender que não é culpa da balança. que um dia eu consiga extrair tudo que pensa, fazendo questão de queimar o que nem merece cinzas. acreditando que um estopim aceso antes da pergunta é errado, alinhada com o caos do jeito certo. eu entendo, violet. na nossa realidade, o que torna real também fere.</p>
+  </div>
+
+  <div class="pg pg--linhas">
+    <p class="tx" style="--l:1">queria voltar e me reencontrar no começo, fazer outra vez tudo que deixei de fazer por dores erradas.<br>me refazer é admitir meus erros, meu ego é muito grande pra gritar socorro.<br>me autossabotando pra sentir algum gosto. evitando ficar sozinha, sentindo inveja de quem vive e ansiando sempre exclusividade, talvez assim alguma vez consiga ficar no topo.</p>
+    <img class="it" src="assets/diario/tarot.webp" alt="" style="--x:58;--y:80;--w:34;--r:-8">
+  </div>
+
+  <div class="pg pg--linhas">
+    <img class="it" src="assets/diario/foto-campo.webp" alt="" style="--x:10;--y:5;--w:44;--r:-4">
+    <i class="fita" style="--x:22;--y:3;--w:20;--r:3"></i>
+    <img class="it" src="assets/diario/cianotipia.webp" alt="" style="--x:56;--y:12;--w:36;--r:7">
+    <p class="tx" style="--l:8">e quando me perguntam sobre meu passado, eu nunca lembro das primaveras ou dos invernos. não lembro da rotina, nem de gostos idiotas. só lembro do que justifica o que eu sou hoje.</p>
+    <img class="it" src="assets/diario/recibo.webp" alt="" style="--x:74;--y:84;--w:17;--r:9">
+    <i class="fita" style="--x:75;--y:82.5;--w:14;--r:-10"></i>
+  </div>
+
+  <div class="pg pg--linhas">
+    <p class="tx" style="--l:1">há ternura no meu caos. e eu, imprudente, aprendi a chamar isso de casa. tenho esse talento estranho de transformar ruína em promessa e me convencer de que não é vício, é escolha.</p>
+    <img class="it foto" src="assets/diario/rede-chuva.webp" alt="Rede numa varanda de madeira, com chuva forte caindo na mata" style="--x:10;--y:58;--w:78;--r:-3">
+    <i class="fita" style="--x:4;--y:56;--w:20;--r:-30"></i><i class="fita" style="--x:72;--y:56;--w:20;--r:28"></i>
+  </div>
+
+  <div class="pg pg--linhas">
+    <img class="it" src="assets/diario/galho.webp" alt="" style="--x:62;--y:0;--w:34;--r:10">
+    <p class="tx" style="--l:5">como quem transforma a falta em altar e o silêncio em relicário. a dor numa beleza que não pede retorno<br>entrelaçava o amor e a verdade no tecido sutil do tempo. mas destinos escritos sempre despertam rebeldias, e quando ousaram desafiar a vida, o mundo passou a cobrar.</p>
+  </div>
+
+  <div class="pg pg--linhas">
+    <p class="tx" style="--l:1">De todas as ilusões que o mundo moderno sustenta através do verniz do sagrado e da transcendência, nenhuma é mais perniciosa que o amor. Em todo caso, vou manter as aparências</p>
+    <img class="it" src="assets/diario/comanda.webp" alt="" style="--x:8;--y:48;--w:44;--r:-7">
+    <img class="it" src="assets/diario/bilhete-maquina.webp" alt="Bilhete datilografado: I'm starting to believe that when I call your name you just don't hear me anymore" style="--x:50;--y:68;--w:44;--r:5">
+    <i class="fita" style="--x:62;--y:66;--w:20;--r:-4"></i>
+  </div>
+
+  <div class="pg pg--guarda">
+    <img class="it" src="assets/diario/lenco.webp" alt="Lenço bordado: I told you from the start I disappear when it gets cold" style="--x:8;--y:6;--w:62;--r:-4">
+    <img class="it" src="assets/diario/bilhete-papelao.webp" alt="Bilhete em papelão: I am excited to see how our story turns out. I think it's going to be a really good one. I hope it never ends." style="--x:36;--y:54;--w:54;--r:6">
+    <i class="fita" style="--x:52;--y:52;--w:22;--r:-8"></i>
+    <img class="it" src="assets/diario/broche.webp" alt="" style="--x:6;--y:66;--w:30;--r:-12">
+  </div>
+
+  <div class="pg pg--contra" data-nome="contracapa"></div>
+</template>
 
 <footer class="credit">
   <p>Personagem original no universo mitológico. Face claims e imagens de referência usadas sem fins comerciais.</p>
@@ -662,6 +837,155 @@ dialog::backdrop{background:rgba(4,7,8,.72)}
     select(start, { quiet: true });
     if (m[1] === 'ler') openReader(start, false);
   } else select(0, { quiet: true });
+}
+</script>
+<script>
+{
+  // ---------- diário: páginas que viram ----------
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = matchMedia('(min-width: 820px)');
+  const book = document.querySelector('.book');
+  const inner = book.querySelector('.book__in');
+  const prev = document.querySelector('.d-prev');
+  const next = document.querySelector('.d-next');
+  const pos = document.querySelector('.d-pos');
+  const tpl = document.querySelector('#paginas');
+
+  // mesma regra do resto do site: palavra curta não fica no fim da linha.
+  // A Reenie Beanie desenha o espaço inseparável sem largura, então aqui a
+  // palavra curta e a seguinte vão num <span> que não quebra.
+  const chain = /(?<=^|\s)((?:(?:a|as|o|os|e|é|à|ao|de|da|do|das|dos|em|no|na|um|uma|pra|que|se|com|por|sem|nem|mas)\s+)+)(\S+)/gi;
+  for (const el of tpl.content.querySelectorAll('.tx')) {
+    for (const n of [...el.childNodes]) {
+      if (n.nodeType !== 3) continue;
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      for (const m of n.nodeValue.matchAll(chain)) {
+        frag.append(n.nodeValue.slice(last, m.index));
+        const sp = document.createElement('span');
+        sp.className = 'nb';
+        sp.textContent = m[0].replace(/\s+/g, ' ');
+        frag.append(sp);
+        last = m.index + m[0].length;
+      }
+      frag.append(n.nodeValue.slice(last));
+      n.replaceWith(frag);
+    }
+  }
+
+  const faces = [...tpl.content.children];
+  const total = faces.length;            // capa + páginas + contracapa
+  let leaves = [], two = false, face = 0; // face = primeira face visível (no celular, a única)
+
+  const build = () => {
+    two = wide.matches;
+    inner.textContent = '';
+    leaves = [];
+    const step = two ? 2 : 1;
+    for (let i = 0; i < total; i += step) {
+      const leaf = document.createElement('div');
+      leaf.className = 'leaf';
+      const front = faces[i].cloneNode(true);
+      front.classList.add(i % 2 ? 'esq' : 'dir');
+      leaf.append(front);
+      if (two && faces[i + 1]) {
+        const back = faces[i + 1].cloneNode(true);
+        back.classList.add('verso', 'esq');
+        leaf.append(back);
+      }
+      leaf.addEventListener('transitionend', e => { if (e.target === leaf) settle(); });
+      inner.append(leaf);
+      leaves.push(leaf);
+    }
+    render(true);
+  };
+
+  // folhas viradas: no computador, a página k (direita) mostra as faces 2k-1 e 2k
+  const flipped = () => two ? Math.ceil(face / 2) : face;
+
+  const settle = () => {
+    const f = flipped();
+    leaves.forEach((l, i) => {
+      l.style.zIndex = i < f ? i + 1 : leaves.length - i;
+      if (!two) l.classList.toggle('fora', i < f);
+    });
+  };
+
+  const label = () => {
+    const f = flipped();
+    if (two) {
+      if (f === 0) return 'capa';
+      if (f === leaves.length) return 'contracapa';
+      return `páginas ${2 * f - 1} e ${2 * f} de ${total - 2}`;
+    }
+    if (face === 0) return 'capa';
+    if (face === total - 1) return 'contracapa';
+    return `página ${face} de ${total - 2}`;
+  };
+
+  const render = (instant = false, moving = -1) => {
+    const f = flipped();
+    book.dataset.pos = f === 0 ? '0' : (two && f === leaves.length) ? 'fim' : 'meio';
+    leaves.forEach((l, i) => {
+      l.style.transition = instant || calm ? 'none' : '';
+      l.classList.toggle('virada', i < f);
+      l.classList.remove('fora');
+      // só o que está à vista fica acessível
+      [...l.children].forEach(pg => {
+        const isBack = pg.classList.contains('verso');
+        const shown = two ? (isBack ? i === f - 1 : i === f) : i === f;
+        pg.inert = !shown;
+        pg.setAttribute('aria-hidden', String(!shown));
+      });
+    });
+    if (moving >= 0) leaves[moving].style.zIndex = leaves.length + 5;
+    else settle();
+    if (instant || calm) { settle(); inner.style.transition = 'none'; requestAnimationFrame(() => inner.style.transition = ''); }
+    prev.disabled = f === 0;
+    next.disabled = two ? f === leaves.length : face === total - 1;
+    pos.textContent = label();
+  };
+
+  const go = dir => {
+    const f = flipped();
+    if (two) {
+      const nf = Math.min(Math.max(f + dir, 0), leaves.length);
+      if (nf === f) return;
+      face = nf === 0 ? 0 : 2 * nf - 1;
+      render(false, dir > 0 ? f : nf);
+    } else {
+      const nf = Math.min(Math.max(face + dir, 0), total - 1);
+      if (nf === face) return;
+      face = nf;
+      render(false, dir > 0 ? nf - 1 : nf);
+    }
+  };
+
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  book.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+
+  // toque: arrastar pro lado vira; tocar na metade direita avança, na esquerda volta
+  let sx = null, sy = 0;
+  book.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+  book.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) return go(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+      const r = book.getBoundingClientRect();
+      go(e.clientX > r.left + r.width / 2 ? 1 : -1);
+    }
+  });
+  book.addEventListener('pointercancel', () => { sx = null; });
+  book.addEventListener('dragstart', e => e.preventDefault());
+
+  wide.addEventListener('change', build);
+  build();
 }
 </script>
 </body>
