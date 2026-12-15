@@ -604,10 +604,10 @@ dialog::backdrop{background:rgba(4,7,8,.72)}
         <button class="slot" type="button" data-i="2" aria-pressed="false" tabindex="-1"><span class="slot__q"><img src="assets/inventario/tapa-olho.webp" alt="" loading="lazy"></span><span class="slot__n">Tapa-olho</span></button>
         <button class="slot" type="button" data-i="3" aria-pressed="false" tabindex="-1"><span class="slot__q"><img src="assets/inventario/diario.webp" alt="" loading="lazy"></span><span class="slot__n">Diário</span></button>
         <button class="slot" type="button" data-i="4" aria-pressed="false" tabindex="-1"><span class="slot__q"><img src="assets/inventario/dracmas.webp" alt="" loading="lazy"></span><span class="slot__n">Dracmas</span></button>
-        <span class="slot slot--vazio" aria-hidden="true"><span class="slot__q"></span></span>
-        <span class="slot slot--vazio" aria-hidden="true"><span class="slot__q"></span></span>
-        <span class="slot slot--vazio" aria-hidden="true"><span class="slot__q"></span></span>
-        <span class="slot slot--vazio" aria-hidden="true"><span class="slot__q"></span></span>
+        <button class="slot" type="button" data-i="5" aria-pressed="false" tabindex="-1"><span class="slot__q"><img src="assets/inventario/folha-figueira.webp" alt="" loading="lazy"></span><span class="slot__n">Folha de&nbsp;figueira</span></button>
+        <button class="slot" type="button" data-i="6" aria-pressed="false" tabindex="-1"><span class="slot__q"><img src="assets/inventario/anel-evangeline.webp" alt="" loading="lazy"></span><span class="slot__n">Anel de&nbsp;Evangeline</span></button>
+        <button class="slot" type="button" data-i="7" aria-pressed="false" tabindex="-1"><span class="slot__q"><img src="assets/inventario/anel-escudo.webp" alt="" loading="lazy"></span><span class="slot__n">Anel-escudo</span></button>
+        <button class="slot" type="button" data-i="8" aria-pressed="false" tabindex="-1"><span class="slot__q"><img src="assets/inventario/bussola.webp" alt="" loading="lazy"></span><span class="slot__n">Bússola</span></button>
         <span class="slot slot--vazio" aria-hidden="true"><span class="slot__q"></span></span>
         <span class="slot slot--vazio" aria-hidden="true"><span class="slot__q"></span></span>
         <span class="slot slot--vazio" aria-hidden="true"><span class="slot__q"></span></span>
@@ -1171,7 +1171,15 @@ dialog::backdrop{background:rgba(4,7,8,.72)}
     { n: 'Diário', f: 'diario', alt: 'Capa de tecido verde com uma concha dourada no centro',
       d: 'Capa de tecido verde com uma concha dourada. É o diário desta página.', link: true },
     { n: 'Dracmas', f: 'dracmas', alt: 'Moedas de ouro saindo de um saco de couro, algumas com um tridente cunhado',
-      d: 'Dracmas de ouro. Algumas têm o tridente do pai cunhado.' }
+      d: 'Dracmas de ouro. Algumas têm o tridente do pai cunhado.' },
+    { n: 'Folha de\u00a0figueira', f: 'folha-figueira', alt: 'Folha grande de figueira, amarelada e com manchas marrons, segurada contra um arbusto',
+      d: 'Uma folha da figueira que Dimitri Sherwood virou quando se sacrificou na guerra contra Tifão. A árvore passou a proteger o acampamento inteiro.' },
+    { n: 'Anel de\u00a0Evangeline', f: 'anel-evangeline', alt: 'Anel de prata com duas adagas gravadas, sobre um pano claro',
+      d: 'Era da Evangeline, a primeira namorada. A primeira pessoa que olhou pra marca no braço dela sem medo.' },
+    { n: 'Anel-escudo', f: 'anel-escudo', alt: 'Anel de prata em forma de peixe, sobre um fundo escuro',
+      d: 'Parece só um anel de prata. Vira escudo quando ela precisa.' },
+    { n: 'Bússola', f: 'bussola', alt: 'Bússola de latão aberta na palma de uma mão',
+      d: 'Era do Oscar, o sátiro que cuidava de Cosima.' }
   ];
   const short = /(?<=^|\s)(a|as|o|os|e|é|à|ao|de|da|do|das|dos|em|no|na|um|uma|pra|que|se|com|por|sem|nem|mas)\s+(?=\S)/gi;
   const glue = s => s.replace(short, (m, w) => w + '\u00a0');
