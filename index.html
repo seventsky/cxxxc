@@ -339,8 +339,8 @@ dialog::backdrop{background:rgba(4,7,8,.72)}
 .slot:focus-visible{outline:none}
 .slot:focus-visible .slot__q{outline:2px solid #eef1ef;outline-offset:3px}
 .inv__det{grid-area:det;display:flex;flex-direction:column}
-.inv__foto{position:relative;margin:0 0 18px;height:clamp(240px,66vw,340px)}
-.inv__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6));transition:opacity .2s ease}
+.inv__foto{position:relative;overflow:hidden;margin:0 0 18px;width:clamp(240px,66vw,340px);max-width:100%;aspect-ratio:1;background:#0b0c0c;box-shadow:0 16px 30px rgba(0,0,0,.55)}
+.inv__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity .2s ease}
 .inv__foto img.troca{opacity:0}
 .inv__nome{margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid rgba(230,233,231,.4);font:700 clamp(21px,3.6vw,25px)/1.1 var(--display);
   text-transform:none;letter-spacing:.02em;color:#eef1ef}
@@ -354,7 +354,7 @@ dialog::backdrop{background:rgba(4,7,8,.72)}
   .inv__corpo{grid-template-columns:7px minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"barra grade det";gap:0 26px}
   .inv__grade{gap:16px 14px}
   .inv__det{padding-left:16px}
-  .inv__foto{height:320px}
+  .inv__foto{width:320px}
   .slot__n{font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){.inv__foto img,.inv__x svg{transition:none}}
