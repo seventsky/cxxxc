@@ -13,6 +13,8 @@ Site estático (HTML, CSS e JS puros, sem build) que apresenta a Cosima Lynn Vau
   - `cosima-recorte.png`: a mesma foto com o fundo removido, em PNG transparente. Use na figura que sai da moldura.
   - `retrato-evangeline.jpg`: face claim da Evangeline.
   - `cena-sonho.jpg`: cena do tridente debaixo d'água, usada no episódio do sonho.
+  - `diario/`: capa, papel, fita adesiva e objetos colados no diário (as sombras já vêm nas imagens).
+  - `inventario/`: fotos dos itens do inventário, com o fundo original.
 
 ## Tarefa: versão 2
 
