@@ -30,7 +30,7 @@ Refazer o site no formato de página de série de streaming, como em `referencia
 - **Canto superior direito:** só o botão de menu, que abre a ficha da personagem (sem selos "OC" e "RP").
 - **Lista de episódios:** fica à direita, com número, título, tempo de leitura e uma miniatura que sai um pouco da borda direita do card, como na referência. Clicar num episódio troca a imagem, a sinopse e o número.
 - **Leitor:** abre por cima do card, escuro, com o texto completo do capítulo e o botão "próximo episódio" no fim. Os efeitos abaixo acontecem dentro dele.
-- **Fundo:** paleta verde-acinzentada e dessaturada, com granulado.
+- **Fundo:** paleta azul: marinho quase preto, cobalto e osso (tirada das imagens de referência da autora), com granulado. As fotos mantêm as cores delas.
 - **Celular primeiro (390 px):** o card fica vertical (figura, título, sinopse e play), e a lista de episódios fica embaixo.
 
 ### Episódios
